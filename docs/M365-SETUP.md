@@ -1,9 +1,9 @@
 # Order form email: Microsoft 365 setup
 
 The order form's server function (`functions/api/order.js`) sends each order through Microsoft Graph as
-`orders@hearthhoneybakery.com`, to `megangjackman@gmail.com` with `orders@hearthhoneybakery.com` in CC.
+`noreply@hearthhoneybakery.com`, to `megangjackman@gmail.com` with `orders@hearthhoneybakery.com` in CC.
 It signs in as an **app** (client-credentials flow), not as a person, so it needs an app registration that is
-allowed to send mail **only** from the orders mailbox.
+allowed to send mail **only** from the noreply mailbox.
 
 Allow about 20 minutes, plus up to 2 hours for Exchange to apply the permission.
 
@@ -11,7 +11,7 @@ Allow about 20 minutes, plus up to 2 hours for Exchange to apply the permission.
 
 - A Microsoft 365 admin account in the tenant that hosts `hearthhoneybakery.com` (Global Administrator, or
   Application Administrator plus Exchange Administrator).
-- `orders@hearthhoneybakery.com` must be a real **mailbox**, either a user mailbox or a shared mailbox (shared mailboxes are
+- `noreply@hearthhoneybakery.com` (the sender) must be a real **mailbox**, either a user mailbox or a shared mailbox (shared mailboxes are
   free and need no license). An alias or a distribution group cannot send. Check in the Exchange admin center →
   Recipients → Mailboxes.
 - PowerShell 7 or Windows PowerShell 5.1, with the Exchange Online module:
@@ -30,14 +30,14 @@ Allow about 20 minutes, plus up to 2 hours for Exchange to apply the permission.
    Put a calendar reminder about two weeks before it expires (see "Renewing the secret" below).
 5. **Do not** add the Microsoft Graph `Mail.Send` *application* permission under API permissions. Granted there,
    it lets the app send as **every** mailbox in the tenant. Step 2 grants the same permission limited to the
-   orders mailbox. (If you already added and consented `Mail.Send`, remove it: API permissions → `Mail.Send` → …
+   noreply mailbox. (If you already added and consented `Mail.Send`, remove it: API permissions → `Mail.Send` → …
    → **Revoke admin consent**, then **Remove permission**. Microsoft's docs say an unscoped Entra grant cancels
    out the mailbox scope.)
 6. Go to **Identity → Applications → Enterprise applications**, search for the same app name, and copy its
    **Object ID** from the Overview page. This is the *service principal* object ID, which differs from the object ID shown
    on the App registrations page. You need it in step 2.
 
-## 2. Limit the app to the orders mailbox (Exchange Online PowerShell)
+## 2. Limit the app to the noreply mailbox (Exchange Online PowerShell)
 
 This uses Exchange's *RBAC for Applications*, which replaces the older "application access policies".
 
@@ -50,20 +50,20 @@ $spObject = "<Enterprise application Object ID from step 1.6>"
 # Tell Exchange about the app
 New-ServicePrincipal -AppId $appId -ObjectId $spObject -DisplayName "Hearth & Honey website order form"
 
-# A scope that contains only the orders mailbox
-New-ManagementScope -Name "Hearth & Honey orders mailbox" `
-  -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'orders@hearthhoneybakery.com'"
+# A scope that contains only the noreply mailbox
+New-ManagementScope -Name "Hearth & Honey noreply mailbox" `
+  -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'noreply@hearthhoneybakery.com'"
 
 # Allow Mail.Send, only inside that scope
 New-ManagementRoleAssignment -Name "Hearth & Honey website - Mail.Send" `
-  -Role "Application Mail.Send" -App $appId -CustomResourceScope "Hearth & Honey orders mailbox"
+  -Role "Application Mail.Send" -App $appId -CustomResourceScope "Hearth & Honey noreply mailbox"
 ```
 
 Check it (this bypasses Exchange's permission cache, so it works right away):
 
 ```powershell
 # Should list "Application Mail.Send" with InScope = True
-Test-ServicePrincipalAuthorization -Identity $appId -Resource orders@hearthhoneybakery.com
+Test-ServicePrincipalAuthorization -Identity $appId -Resource noreply@hearthhoneybakery.com
 
 # Any other mailbox in the tenant should show InScope = False
 Test-ServicePrincipalAuthorization -Identity $appId -Resource <another-mailbox@yourtenant.com>
@@ -105,7 +105,7 @@ The recipients are not secrets. They live in `wrangler.toml` (`MAIL_FROM`, `MAIL
 
 Place a real order on the site (for example a half dozen, pickup, a date two days out, with "TEST" in the notes).
 Within a few seconds the email should arrive at `megangjackman@gmail.com`, with a copy in the
-`orders@` mailbox (CC) and in its Sent Items. Pressing Reply should address the customer.
+`orders@` mailbox (CC), and in the Sent Items of `noreply@`. Pressing Reply should address the customer.
 
 If it fails, the page shows the copy-and-email fallback. The cause is in Cloudflare → hearth-and-honey →
 Functions/Logs (real-time logs). Typical messages:
@@ -115,7 +115,7 @@ Functions/Logs (real-time logs). Typical messages:
 | `token HTTP 401 invalid_client` | Wrong or expired client secret, or wrong client ID |
 | `token HTTP 400 ... tenant` | Wrong tenant ID |
 | `sendMail HTTP 403 ErrorAccessDenied` | Role assignment not active yet (wait up to 2 hours), wrong scope, or `MAIL_FROM` not inside the scope |
-| `sendMail HTTP 404 ... MailboxNotEnabledForRESTAPI` / `ResourceNotFound` | `orders@` is not a mailbox (alias or group) |
+| `sendMail HTTP 404 ... MailboxNotEnabledForRESTAPI` / `ResourceNotFound` | `noreply@` (`MAIL_FROM`) is not a mailbox (alias or group) |
 | `not configured, missing ...` | A secret is not set for this environment (Production vs Preview) |
 | `turnstile rejected` | Bot check failed. Normal for bots; if real customers hit it, check the widget's hostnames in Cloudflare → Turnstile |
 

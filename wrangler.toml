@@ -7,7 +7,7 @@ pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"
 
 [vars]
-MAIL_FROM = "orders@hearthhoneybakery.com"
+MAIL_FROM = "noreply@hearthhoneybakery.com"
 MAIL_TO = "megangjackman@gmail.com"
 MAIL_CC = "orders@hearthhoneybakery.com"
 TURNSTILE_HOSTNAMES = "hearthhoneybakery.com,www.hearthhoneybakery.com,hearth-and-honey.pages.dev,.hearth-and-honey.pages.dev"

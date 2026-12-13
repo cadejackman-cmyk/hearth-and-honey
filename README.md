@@ -32,7 +32,7 @@ Plain HTML, one CSS file, a few small scripts, and one server function for the o
 1. The visitor fills in the form. `order.js` checks it in the browser and shows the price.
 2. Cloudflare Turnstile (free bot check) runs on the page and gives a one-time token.
 3. The form posts to `/api/order`. `functions/api/order.js` verifies the token with Cloudflare, re-checks the order with the same rules (`order-core.js`), and sends an email through Microsoft Graph:
-   - **From:** `orders@hearthhoneybakery.com`
+   - **From:** `noreply@hearthhoneybakery.com` (a shared mailbox)
    - **To:** `megangjackman@gmail.com`
    - **CC:** `orders@hearthhoneybakery.com`
    - **Reply-To:** the customer, so pressing Reply answers them directly.

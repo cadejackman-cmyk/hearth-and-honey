@@ -6,7 +6,7 @@ import { minOrderDate, utahToday } from '../../assets/js/order-core.js';
 
 const env = {
   TURNSTILE_SECRET_KEY: 'ts-secret', MS_TENANT_ID: 'tenant', MS_CLIENT_ID: 'client', MS_CLIENT_SECRET: 'secret',
-  MAIL_FROM: 'orders@hearthhoneybakery.com', MAIL_TO: 'megangjackman@gmail.com', MAIL_CC: 'orders@hearthhoneybakery.com',
+  MAIL_FROM: 'noreply@hearthhoneybakery.com', MAIL_TO: 'megangjackman@gmail.com', MAIL_CC: 'orders@hearthhoneybakery.com',
   TURNSTILE_HOSTNAMES: 'hearthhoneybakery.com,.hearth-and-honey.pages.dev',
 };
 const order = () => ({
