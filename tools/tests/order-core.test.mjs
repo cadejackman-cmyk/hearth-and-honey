@@ -6,7 +6,7 @@ import {
 
 const today = new Date(2026, 8, 6); // Sunday, September 6, 2026 (local time)
 const good = {
-  occasion: 'celebration', date: '2026-09-12', fulfillment: 'pickup', address: '', notes: 'About 20 people',
+  occasion: 'celebration', quantity: '2 dozen', date: '2026-09-12', fulfillment: 'pickup', address: '', notes: 'About 20 people',
   name: 'Sam Lee', email: 'sam@example.com', phone: '', consentContact: true, agreeTerms: true,
 };
 
@@ -41,12 +41,21 @@ test('validateOrder accepts complete pickup and delivery inquiries', () => {
 
 test('validateOrder flags every missing required answer, and nothing optional', () => {
   const errors = validateOrder({}, today);
-  assert.deepEqual(Object.keys(errors).sort(), ['agreeTerms', 'consentContact', 'date', 'email', 'fulfillment', 'name', 'occasion']);
+  assert.deepEqual(Object.keys(errors).sort(), ['agreeTerms', 'consentContact', 'date', 'email', 'fulfillment', 'name', 'occasion', 'quantity']);
 });
 
-test('there is no quantity question: the count is agreed by email', () => {
-  assert.equal('quantity' in normalizeOrder({ ...good, quantity: '1' }), false);
-  assert.deepEqual(validateOrder({ ...good, quantity: '1' }, today), {});
+test('quantity is free text: required, trimmed, and capped at 100 characters', () => {
+  assert.equal(normalizeOrder({ ...good, quantity: '  enough for 30 people ' }).quantity, 'enough for 30 people');
+  assert.match(validateOrder({ ...good, quantity: '   ' }, today).quantity, /how many rolls/);
+  assert.match(validateOrder({ ...good, quantity: 'x'.repeat(101) }, today).quantity, /under 100/);
+  assert.deepEqual(validateOrder({ ...good, quantity: 'x'.repeat(100) }, today), {});
+});
+
+test('a long quantity is shortened in the subject but kept whole in the body', () => {
+  const q = 'two dozen please, plus a few extra for the neighbors next door';
+  const m = buildOrderMail({ ...good, quantity: q }, { today });
+  assert.match(m.subject, /^Order inquiry: two dozen please, plus a few extra for t…, /);
+  assert.match(m.body, new RegExp(`Rolls wanted: ${q}`));
 });
 
 test('an unknown occasion is rejected', () => {
@@ -94,12 +103,13 @@ test('bad email and bad phone are rejected', () => {
 test('buildOrderMail composes subject, body, and the consent record', () => {
   const at = new Date(Date.UTC(2026, 8, 6, 18, 5));
   const m = buildOrderMail({ ...good, fulfillment: 'delivery', address: '123 Main St\nLehi', phone: '801-555-0100' }, { receivedAt: at });
-  assert.equal(m.subject, 'Order inquiry: Birthday or celebration, delivery on Saturday, September 12, 2026 (Sam Lee)');
+  assert.equal(m.subject, 'Order inquiry: 2 dozen, Birthday or celebration, delivery on Saturday, September 12, 2026 (Sam Lee)');
   assert.match(m.body, /Occasion: Birthday or celebration/);
   assert.match(m.body, /Delivery address: 123 Main St Lehi/);
   assert.match(m.body, /Details from the customer:\nAbout 20 people/);
   assert.match(m.body, /Phone: 801-555-0100/);
-  assert.match(m.body, /how many rolls \(\$4\.49 per roll, \$31\.99 per dozen, half-dozen minimum, plus the delivery fee\)/);
+  assert.match(m.body, /Rolls wanted: 2 dozen\n/);
+  assert.match(m.body, /number of rolls \(\$4\.49 per roll, \$31\.99 per dozen, half-dozen minimum, plus the delivery fee\)/);
   assert.match(m.body, /by email, phone call, or text message/);
   assert.ok(m.body.includes(`Terms of Use (version of ${TERMS_VERSION})`));
   assert.match(m.body, /Submitted Sunday, September 6, 2026 at 12:05\sPM MDT/);

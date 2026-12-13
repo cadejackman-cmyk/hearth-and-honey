@@ -1,4 +1,4 @@
-// Order inquiry form, one question per step: occasion → day → pickup or delivery → details →
+// Order inquiry form, one question per step: occasion → how many rolls → day → pickup or delivery → details →
 // contact → review and send. Each step is checked before moving on (same rules as the server,
 // from order-core.js). The last step runs Cloudflare Turnstile and posts to /api/order
 // (functions/api/order.js), which emails the inquiry through Microsoft 365. If sending fails, the
@@ -15,9 +15,10 @@ const form = document.getElementById('order-form');
 
 if (form) {
   const $ = (id) => document.getElementById(id);
-  const STEPS = ['occasion', 'date', 'fulfillment', 'details', 'contact', 'review'];
+  const STEPS = ['occasion', 'quantity', 'date', 'fulfillment', 'details', 'contact', 'review'];
   const STEP_FIELDS = {
     occasion: ['occasion'],
+    quantity: ['quantity'],
     date: ['date', 'rush'],
     fulfillment: ['fulfillment', 'address'],
     details: ['notes'],
@@ -52,6 +53,7 @@ if (form) {
 
   const read = () => ({
     occasion: checked('occasion'),
+    quantity: control('quantity').value,
     date: control('date').value,
     rush: control('rush').checked,
     fulfillment: checked('fulfillment'),
@@ -91,6 +93,7 @@ if (form) {
     const d = read();
     const rows = [
       ['Occasion', OCCASIONS[d.occasion] || '', 'occasion'],
+      ['Rolls', d.quantity.trim(), 'quantity'],
       ['Day', d.date ? `${formatDate(d.date)}${isRush(d.date) ? ' (rush request)' : ''}` : '', 'date'],
       ['Pickup or delivery', FULFILLMENT[d.fulfillment]
         ? `${FULFILLMENT[d.fulfillment]}${d.fulfillment === 'delivery' ? `\n${d.address.trim()}` : ''}` : '', 'fulfillment'],

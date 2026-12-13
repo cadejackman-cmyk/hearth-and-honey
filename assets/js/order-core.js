@@ -2,8 +2,9 @@
 // No DOM and no network here, so Node can unit-test it (tools/tests). Change a rule once, here,
 // and the form, the server check, and the email all follow.
 //
-// The form is an order *inquiry*: the customer tells us the occasion, the day, pickup or delivery,
-// and how to reach them. Megan replies to agree on how many rolls, the total, and payment.
+// The form is an order *inquiry*: the customer tells us the occasion, roughly how many rolls (free
+// text), the day, pickup or delivery, and how to reach them. Megan replies to confirm the count, the
+// total, and payment.
 
 export const ORDER_EMAIL = 'orders@hearthhoneybakery.com';
 export const PRODUCT = 'Cinnamon Rolls';
@@ -12,6 +13,7 @@ export const LEAD_DAYS = 2; // Required notice in days. Policies, FAQ, and menu 
 // confirmed only if Megan can fit them in); the customer must tick a box acknowledging that.
 export const RUSH_MIN_DAYS = 1;
 export const NOTES_MAX = 2000;
+export const QUANTITY_MAX = 100;
 // Date of the Terms of Use / Privacy wording the customer agrees to. Keep in step with the
 // "Last updated" date on /policies/ so each inquiry email records which version was accepted.
 export const TERMS_VERSION = 'December 13, 2026';
@@ -73,6 +75,7 @@ const yes = (v) => v === true || v === 'yes' || v === 'on';
 export function normalizeOrder(f = {}) {
   return {
     occasion: str(f.occasion),
+    quantity: str(f.quantity),
     date: str(f.date),
     rush: yes(f.rush),
     fulfillment: str(f.fulfillment),
@@ -91,6 +94,8 @@ export function validateOrder(raw, today = utahToday()) {
   const f = normalizeOrder(raw);
   const errors = {};
   if (!OCCASIONS[f.occasion]) errors.occasion = 'Please choose what the rolls are for.';
+  if (!f.quantity) errors.quantity = 'Please tell us how many rolls you would like, for example "1 dozen".';
+  else if (f.quantity.length > QUANTITY_MAX) errors.quantity = `Please keep this under ${QUANTITY_MAX} characters.`;
   if (!f.date) errors.date = 'Please pick the day you’d like your rolls.';
   else if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date)) errors.date = 'Please enter the date as YYYY-MM-DD.';
   else if (f.date < minOrderDate(today, RUSH_MIN_DAYS)) errors.date = `Please choose ${formatDate(minOrderDate(today, RUSH_MIN_DAYS))} or later.`;
@@ -119,11 +124,12 @@ export function buildOrderMail(raw, { receivedAt = new Date(), today = utahToday
   const when = formatDate(f.date);
   const oneLine = (s) => s.replace(/[\r\n]+/g, ' ');
   const how = FULFILLMENT[f.fulfillment];
-  const subject = oneLine(`${rush ? 'RUSH ' : ''}Order inquiry: ${OCCASIONS[f.occasion]}, ${how.toLowerCase()} on ${when} (${f.name})`);
+  const subject = oneLine(`${rush ? 'RUSH ' : ''}Order inquiry: ${f.quantity.length > 40 ? `${f.quantity.slice(0, 40)}…` : f.quantity}, ${OCCASIONS[f.occasion]}, ${how.toLowerCase()} on ${when} (${f.name})`);
   const lines = [
     'New order inquiry from hearthhoneybakery.com',
     '',
     `Occasion: ${OCCASIONS[f.occasion]}`,
+    `Rolls wanted: ${oneLine(f.quantity)}`,
     `Date wanted: ${when}`,
     rush ? `RUSH REQUEST: less than ${LEAD_DAYS} days' notice. The customer acknowledged the additional rush fee and that it is not confirmed until you reply.` : null,
     `Pickup or delivery: ${how}`,
@@ -136,7 +142,7 @@ export function buildOrderMail(raw, { receivedAt = new Date(), today = utahToday
     `Email: ${f.email}`,
     f.phone ? `Phone: ${f.phone}` : null,
     '',
-    `Next step: reply to agree on how many rolls (${PRICING_NOTE}${f.fulfillment === 'delivery' ? ', plus the delivery fee' : ''}), the total, and payment. The order is confirmed once you reply.`,
+    `Next step: reply to confirm the number of rolls (${PRICING_NOTE}${f.fulfillment === 'delivery' ? ', plus the delivery fee' : ''}), the total, and payment. The order is confirmed once you reply.`,
     '',
     'Consent recorded on the website:',
     `- Agreed that Hearth & Honey may contact them about this inquiry and order by email${f.phone ? ', phone call, or text message' : ''} at the details above.`,

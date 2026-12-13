@@ -51,7 +51,7 @@ const focusedId = () => page.evaluate(() => document.activeElement?.id);
 await page.goto(url + '/order/', { waitUntil: 'load' });
 check((await visibleStep()) === 'occasion', 'only the first question (occasion) shows');
 check(await page.locator('#step-back').isHidden(), 'Back is hidden on the first question');
-check(!(await page.locator('#quantity').count()), 'no quantity question');
+check((await page.locator('#quantity').getAttribute('type')) === 'text', 'quantity is a free-text box, not a picker');
 await next();
 check((await page.locator('#occasion-error').textContent()).length > 0, 'occasion error on Continue with no answer');
 check((await focusedId()) === 'occasion-home', 'focus moves to the occasion choices');
@@ -62,9 +62,17 @@ check(await page.locator('#occasion-celebration').isChecked(), 'arrow keys move 
 check((await page.locator('#occasion-error').textContent()) === '', 'occasion error clears once answered');
 await page.locator('#order-submit').focus();
 await page.keyboard.press('Enter');
-check((await visibleStep()) === 'date', 'Continue (Enter) moves to the day question');
-check((await focusedId()) === 'step-date-title', 'focus lands on the new question');
-check((await page.locator('#inquiry-bar').getAttribute('style')).includes('33.3'), 'progress bar advances');
+check((await visibleStep()) === 'quantity', 'Continue (Enter) moves to the how-many question');
+check((await focusedId()) === 'step-quantity-title', 'focus lands on the new question');
+check((await page.locator('#inquiry-bar').getAttribute('style')).includes('28.5'), 'progress bar advances');
+await page.locator('#quantity').press('Enter');
+check((await page.locator('#quantity-error').textContent()).includes('how many rolls'), 'quantity is required');
+check((await focusedId()) === 'quantity', 'focus moves to the quantity box');
+check((await page.locator('#quantity').getAttribute('aria-invalid')) === 'true', 'quantity marked aria-invalid');
+await page.locator('#quantity').pressSequentially('2 dozen');
+await page.locator('#quantity').press('Enter');
+check((await visibleStep()) === 'date', 'typing a quantity and pressing Enter moves to the day question');
+check((await focusedId()) === 'step-date-title', 'focus lands on the day question');
 const min = await page.locator('#date').getAttribute('min');
 check(min !== null, 'date field has a min set by script');
 await page.fill('#date', '2020-01-01');
@@ -109,7 +117,7 @@ await page.locator('#email').press('Enter');
 check((await visibleStep()) === 'review', 'review step after contact');
 check((await page.locator('#order-submit').textContent()) === 'Send inquiry', 'last button reads Send inquiry');
 const reviewText = await page.locator('#review-list').textContent();
-check(reviewText.includes('Birthday or celebration') && reviewText.includes('123 Main St, Provo') && reviewText.includes('sam@example.com'), 'review lists every answer');
+check(reviewText.includes('Birthday or celebration') && reviewText.includes('2 dozen') && reviewText.includes('123 Main St, Provo') && reviewText.includes('sam@example.com'), 'review lists every answer');
 await page.getByRole('button', { name: 'Edit day' }).click();
 check((await visibleStep()) === 'date' && (await page.locator('#order-submit').textContent()) === 'Back to review', 'Edit jumps to that question with a way back');
 await next();
@@ -140,6 +148,7 @@ check((await page.locator('#order-done-text').textContent()).includes('sam@examp
 // Failure path: the copy-and-email fallback
 await page.goto(url + '/order/', { waitUntil: 'load' });
 await page.check('#occasion-home'); await next();
+await page.fill('#quantity', '1 dozen'); await next();
 await page.fill('#date', await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 3); return d.toLocaleDateString('en-CA'); })); await next();
 await page.check('#fulfillment-pickup'); await next();
 await next();
@@ -152,7 +161,7 @@ await page.waitForSelector('#order-copy:not([hidden])', { timeout: 10000 }).catc
 check(await page.locator('#order-copy').isVisible(), 'copy panel appears when sending fails');
 const composed = await page.locator('#order-copy-text').inputValue();
 check(composed.includes('To: orders@hearthhoneybakery.com'), 'fallback email is addressed to orders@');
-check(composed.includes('Order inquiry: A treat for home, pickup on'), 'fallback subject carries occasion and pickup');
+check(composed.includes('Order inquiry: 1 dozen, A treat for home, pickup on'), 'fallback subject carries occasion and pickup');
 await mobile.close();
 
 // Reduced motion

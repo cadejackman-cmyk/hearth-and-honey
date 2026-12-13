@@ -164,7 +164,7 @@
           "name": "How does ordering work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Send the order inquiry form on this page: the occasion, the day, pickup or delivery, and how to reach you. It comes straight to us. We reply by email to agree on how many rolls, your total, and payment. Your order is confirmed once we reply."
+            "text": "Send the order inquiry form on this page: the occasion, about how many rolls, the day, pickup or delivery, and how to reach you. It comes straight to us. We reply by email to confirm the exact count, your total, and payment. Your order is confirmed once we reply."
           }
         },
         {
@@ -188,7 +188,7 @@
           "name": "How much do they cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "$4.49 per roll and $31.99 per dozen. A half dozen is $26.94. The minimum order is a half dozen. Tell us about your occasion and we will agree on how many rolls and your total by email before anything is final. Delivery and rush fees are extra."
+            "text": "$4.49 per roll and $31.99 per dozen. A half dozen is $26.94. The minimum order is a half dozen. Tell us how many you would like in the form and we confirm the exact count and your total by email before anything is final. Delivery and rush fees are extra."
           }
         },
         {
@@ -273,7 +273,7 @@
 
   <div class="wrap wrap--narrow page-hero">
     <h1>Order cinnamon rolls</h1>
-    <p class="lede">Tell us what you are celebrating and when. It takes about two minutes, and your inquiry comes straight to Megan. This form is the fastest way to reach us. We reply by email to agree on how many rolls, your total, and payment. Your order is confirmed once we reply.</p>
+    <p class="lede">Tell us what you are celebrating, how many rolls, and when. It takes about two minutes, and your inquiry comes straight to Megan. This form is the fastest way to reach us. We reply by email to confirm the count, your total, and payment. Your order is confirmed once we reply.</p>
     <ul class="quick-facts">
       <li><strong>$4.49 a roll or $31.99 a dozen.</strong> Half-dozen minimum. We work out the exact count with you.</li>
       <li><strong>At least 2 days' notice is required.</strong> Need them sooner? Choose your day in the order form anyway: it becomes a rush request, available for an additional fee when our schedule allows.</li>
@@ -289,7 +289,7 @@
           <div class="inquiry__progress" aria-hidden="true"><span id="inquiry-bar" class="inquiry__bar"></span></div>
 
           <fieldset class="step" id="step-occasion" data-step="occasion">
-            <legend class="step__legend"><span class="step__count">Step 1 of 6</span> <span class="step__title" id="step-occasion-title" tabindex="-1">What are the rolls for?</span></legend>
+            <legend class="step__legend"><span class="step__count">Step 1 of 7</span> <span class="step__title" id="step-occasion-title" tabindex="-1">What are the rolls for?</span></legend>
             <p id="occasion-hint" class="hint">Knowing the occasion helps us plan your batch.</p>
             <div class="choice choice--grid">
               <div class="choice__option">
@@ -320,8 +320,19 @@
             <p id="occasion-error" class="error"></p>
           </fieldset>
 
+          <fieldset class="step" id="step-quantity" data-step="quantity">
+            <legend class="step__legend"><span class="step__count">Step 2 of 7</span> <span class="step__title" id="step-quantity-title" tabindex="-1">How many rolls would you like?</span></legend>
+            <div class="field">
+              <label for="quantity">Number of rolls</label>
+              <p id="quantity-hint" class="hint">Type it however is easiest, for example "1 dozen", "2 dozen", or "enough for about 30 people". The minimum is a half dozen. We confirm the exact count and your total by email.</p>
+              <input id="quantity" name="quantity" type="text" required aria-required="true" maxlength="100" autocomplete="off" aria-describedby="quantity-hint quantity-error">
+              <p id="quantity-error" class="error"></p>
+            </div>
+            <p class="order-total">$4.49 per roll · $31.99 per dozen · half-dozen minimum.</p>
+          </fieldset>
+
           <fieldset class="step" id="step-date" data-step="date">
-            <legend class="step__legend"><span class="step__count">Step 2 of 6</span> <span class="step__title" id="step-date-title" tabindex="-1">What day would you like them?</span></legend>
+            <legend class="step__legend"><span class="step__count">Step 3 of 7</span> <span class="step__title" id="step-date-title" tabindex="-1">What day would you like them?</span></legend>
             <div class="field">
               <label for="date">Date</label>
               <p id="date-hint" class="hint">At least 2 days' notice is required. Need them sooner? Choose the day anyway and we will treat it as a rush request (additional fee).</p>
@@ -339,7 +350,7 @@
           </fieldset>
 
           <fieldset class="step" id="step-fulfillment" data-step="fulfillment">
-            <legend class="step__legend"><span class="step__count">Step 3 of 6</span> <span class="step__title" id="step-fulfillment-title" tabindex="-1">Pickup or delivery?</span></legend>
+            <legend class="step__legend"><span class="step__count">Step 4 of 7</span> <span class="step__title" id="step-fulfillment-title" tabindex="-1">Pickup or delivery?</span></legend>
             <div class="choice">
               <div class="choice__option">
                 <input id="fulfillment-pickup" name="fulfillment" type="radio" value="pickup" aria-describedby="fulfillment-pickup-hint fulfillment-error">
@@ -362,18 +373,17 @@
           </fieldset>
 
           <fieldset class="step" id="step-details" data-step="details">
-            <legend class="step__legend"><span class="step__count">Step 4 of 6</span> <span class="step__title" id="step-details-title" tabindex="-1">Anything we should know?</span></legend>
+            <legend class="step__legend"><span class="step__count">Step 5 of 7</span> <span class="step__title" id="step-details-title" tabindex="-1">Anything we should know?</span></legend>
             <div class="field">
               <label for="notes">Details <span class="hint">(optional)</span></label>
-              <p id="notes-hint" class="hint">For example, how many people you are serving, a preferred time, allergies, or delivery instructions. We work out how many rolls with you by email.</p>
+              <p id="notes-hint" class="hint">For example, a preferred time, allergies, or delivery instructions.</p>
               <textarea id="notes" name="notes" rows="5" maxlength="2000" aria-describedby="notes-hint notes-error"></textarea>
               <p id="notes-error" class="error"></p>
             </div>
-            <p class="order-total">$4.49 per roll · $31.99 per dozen · half-dozen minimum. Delivery and rush fees are extra.</p>
           </fieldset>
 
           <fieldset class="step" id="step-contact" data-step="contact">
-            <legend class="step__legend"><span class="step__count">Step 5 of 6</span> <span class="step__title" id="step-contact-title" tabindex="-1">How can we reach you?</span></legend>
+            <legend class="step__legend"><span class="step__count">Step 6 of 7</span> <span class="step__title" id="step-contact-title" tabindex="-1">How can we reach you?</span></legend>
             <div class="field">
               <label for="name">Your name</label>
               <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-required="true" aria-describedby="name-error">
@@ -398,7 +408,7 @@
           </fieldset>
 
           <fieldset class="step" id="step-review" data-step="review">
-            <legend class="step__legend"><span class="step__count">Step 6 of 6</span> <span class="step__title" id="step-review-title" tabindex="-1">Review and send</span></legend>
+            <legend class="step__legend"><span class="step__count">Step 6 of 7</span> <span class="step__title" id="step-review-title" tabindex="-1">Review and send</span></legend>
             <dl id="review-list" class="review"></dl>
             <div class="before-send">
               <p class="before-send__title">Before you send</p>
@@ -445,7 +455,7 @@
 
         <div id="order-done" class="done-panel" tabindex="-1" hidden>
           <h2 id="order-done-title">Thank you! Your inquiry is in.</h2>
-          <p id="order-done-text">We will email you to agree on how many rolls, your total, and payment. Your order is confirmed once we reply.</p>
+          <p id="order-done-text">We will email you to confirm the count, your total, and payment. Your order is confirmed once we reply.</p>
           <p>Have a question or a change? Just reply to our email when it arrives.</p>
         </div>
 
@@ -461,7 +471,7 @@
     <div class="wrap wrap--narrow">
       <p class="eyebrow">Special occasions</p>
       <h2 id="bulk-title">Bulk orders</h2>
-      <p>Baking for a birthday, shower, wedding brunch, reunion, or holiday get-together? Choose the occasion in the form above and tell us roughly how many people you are serving. Please reach out early; large orders may need more than 2 days' notice.</p>
+      <p>Baking for a birthday, shower, wedding brunch, reunion, or holiday get-together? Choose the occasion in the form above and tell us how many rolls, or roughly how many people you are serving. Please reach out early; large orders may need more than 2 days' notice.</p>
       <a class="button button--secondary" href="#form-title">Start a bulk order inquiry</a>
     </div>
   </section>
@@ -489,7 +499,7 @@
       <div class="faq">
         <div>
           <h3>How does ordering work?</h3>
-          <p>Send the order inquiry form on this page: the occasion, the day, pickup or delivery, and how to reach you. It comes straight to us. We reply by email to agree on how many rolls, your total, and payment. Your order is confirmed once we reply.</p>
+          <p>Send the order inquiry form on this page: the occasion, about how many rolls, the day, pickup or delivery, and how to reach you. It comes straight to us. We reply by email to confirm the exact count, your total, and payment. Your order is confirmed once we reply.</p>
         </div>
         <div>
           <h3>What is the best way to reach you?</h3>
@@ -501,7 +511,7 @@
         </div>
         <div>
           <h3>How much do they cost?</h3>
-          <p>$4.49 per roll and $31.99 per dozen. A half dozen is $26.94. The minimum order is a half dozen. Tell us about your occasion and we will agree on how many rolls and your total by email before anything is final. Delivery and rush fees are extra.</p>
+          <p>$4.49 per roll and $31.99 per dozen. A half dozen is $26.94. The minimum order is a half dozen. Tell us how many you would like in the form and we confirm the exact count and your total by email before anything is final. Delivery and rush fees are extra.</p>
         </div>
         <div>
           <h3>Where is pickup?</h3>

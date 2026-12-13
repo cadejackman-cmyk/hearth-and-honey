@@ -10,7 +10,7 @@ const env = {
   TURNSTILE_HOSTNAMES: 'hearthhoneybakery.com,.hearth-and-honey.pages.dev',
 };
 const order = () => ({
-  occasion: 'work', date: minOrderDate(utahToday()), fulfillment: 'delivery', address: '1 Main St, Provo', notes: 'Hi',
+  occasion: 'work', quantity: '3 dozen', date: minOrderDate(utahToday()), fulfillment: 'delivery', address: '1 Main St, Provo', notes: 'Hi',
   name: 'Sam <b>Lee</b>', email: 'sam@example.com', phone: '', consentContact: true, agreeTerms: true,
   website: '', turnstileToken: 'tok',
 });
@@ -50,7 +50,7 @@ test('valid inquiry: verifies Turnstile, then sends through Graph to Megan with 
   assert.deepEqual(message.toRecipients, [{ emailAddress: { address: 'megangjackman@gmail.com' } }]);
   assert.deepEqual(message.ccRecipients, [{ emailAddress: { address: 'orders@hearthhoneybakery.com' } }]);
   assert.equal(message.replyTo[0].emailAddress.address, 'sam@example.com');
-  assert.match(message.subject, /^Order inquiry: Work, school, or team event, delivery on /);
+  assert.match(message.subject, /^Order inquiry: 3 dozen, Work, school, or team event, delivery on /);
   assert.match(message.body.content, /Consent recorded on the website/);
   assert.ok(message.body.content.includes('Sam &lt;b&gt;Lee&lt;/b&gt;'), 'customer text is HTML-escaped');
   assert.ok(!message.body.content.includes('<b>Lee'), 'no raw customer HTML');
