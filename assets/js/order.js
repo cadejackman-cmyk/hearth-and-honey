@@ -198,7 +198,6 @@ if (form) {
   function showFallback(data) {
     const mail = buildOrderMail(data);
     copyText.value = `To: ${ORDER_EMAIL}\nSubject: ${mail.subject}\n\n${mail.body}`;
-    $('order-copy-mailto').href = `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.body)}`;
     copyPanel.hidden = false;
   }
 
