@@ -7,7 +7,7 @@
 <!-- Google Analytics: see /assets/js/analytics.js -->
 <script src="/assets/js/analytics.js"></script>
 <title>Meet Megan Jackman, Owner and Baker | Hearth &amp; Honey Bakery</title>
-<meta name="description" content="Megan Jackman is the baker and owner behind Hearth &amp; Honey, a small-batch home bakery in Draper, Utah. Every order is baked by her, for you.">
+<meta name="description" content="Megan Jackman is the baker and owner behind Hearth &amp; Honey, a small-batch home bakery in Draper, Utah, making hand-rolled cinnamon rolls to order.">
 <link rel="canonical" href="https://hearthhoneybakery.com/about/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#C84C5A">
@@ -44,39 +44,85 @@
       "@type": "Bakery",
       "@id": "https://hearthhoneybakery.com/#bakery",
       "name": "Hearth & Honey Bakery",
-      "alternateName": ["Hearth & Honey", "Hearth and Honey"],
-      "description": "Small-batch home bakery in Draper, Utah, known for hand-rolled cinnamon rolls. Order by email or Instagram DM; orders are handed off at a public meet-up spot around Draper.",
+      "alternateName": [
+        "Hearth & Honey",
+        "Hearth and Honey"
+      ],
+      "description": "Small-batch home bakery in Draper, Utah, making hand-rolled cinnamon rolls to order. Half-dozen minimum, at least 2 days' notice. Pickup at a set location or delivery anywhere in Salt Lake and Utah counties.",
       "url": "https://hearthhoneybakery.com/",
       "email": "orders@hearthhoneybakery.com",
-      "logo": { "@type": "ImageObject", "url": "https://hearthhoneybakery.com/assets/img/logo-600.png", "width": 600, "height": 240 },
-      "image": ["https://hearthhoneybakery.com/assets/img/og-image.png", "https://hearthhoneybakery.com/assets/img/cinnamon-roll-1200.png"],
-      "address": { "@type": "PostalAddress", "addressLocality": "Draper", "addressRegion": "UT", "postalCode": "84020", "addressCountry": "US" },
-      "areaServed": { "@type": "City", "name": "Draper", "sameAs": "https://en.wikipedia.org/wiki/Draper,_Utah" },
-      "sameAs": ["https://www.instagram.com/hearth.honey.bakery/"],
-      "founder": { "@id": "https://hearthhoneybakery.com/#megan" },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hearthhoneybakery.com/assets/img/logo-600.png",
+        "width": 600,
+        "height": 240
+      },
+      "image": [
+        "https://hearthhoneybakery.com/assets/img/og-image.png",
+        "https://hearthhoneybakery.com/assets/img/cinnamon-roll-1200.png"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Draper",
+        "addressRegion": "UT",
+        "postalCode": "84020",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Salt Lake County, Utah",
+          "sameAs": "https://en.wikipedia.org/wiki/Salt_Lake_County,_Utah"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Utah County, Utah",
+          "sameAs": "https://en.wikipedia.org/wiki/Utah_County,_Utah"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/hearth.honey.bakery/"
+      ],
+      "founder": {
+        "@id": "https://hearthhoneybakery.com/#megan"
+      },
       "servesCuisine": "Baked goods",
+      "priceRange": "$",
       "hasMenu": "https://hearthhoneybakery.com/menu/",
-      "potentialAction": { "@type": "OrderAction", "target": "https://hearthhoneybakery.com/order/", "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModePickUp" }
+      "potentialAction": {
+        "@type": "OrderAction",
+        "target": "https://hearthhoneybakery.com/order/",
+        "deliveryMethod": [
+          "http://purl.org/goodrelations/v1#DeliveryModePickUp",
+          "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"
+        ]
+      }
     },
     {
       "@type": "Person",
       "@id": "https://hearthhoneybakery.com/#megan",
       "name": "Megan Jackman",
-      "givenName": "Megan",
-      "familyName": "Jackman",
       "jobTitle": "Owner and baker",
-      "description": "Baker and owner of Hearth & Honey, a small-batch home bakery in Draper, Utah.",
-      "worksFor": { "@id": "https://hearthhoneybakery.com/#bakery" },
+      "worksFor": {
+        "@id": "https://hearthhoneybakery.com/#bakery"
+      },
       "image": "https://hearthhoneybakery.com/assets/img/megan-portrait-800.jpg",
       "url": "https://hearthhoneybakery.com/about/",
-      "sameAs": ["https://www.instagram.com/hearth.honey.bakery/"]
+      "givenName": "Megan",
+      "familyName": "Jackman",
+      "description": "Baker and owner of Hearth & Honey, a small-batch home bakery in Draper, Utah.",
+      "sameAs": [
+        "https://www.instagram.com/hearth.honey.bakery/"
+      ]
     },
     {
       "@type": "WebSite",
       "@id": "https://hearthhoneybakery.com/#website",
       "url": "https://hearthhoneybakery.com/",
       "name": "Hearth & Honey Bakery",
-      "publisher": { "@id": "https://hearthhoneybakery.com/#bakery" },
+      "publisher": {
+        "@id": "https://hearthhoneybakery.com/#bakery"
+      },
       "inLanguage": "en-US"
     },
     {
@@ -84,32 +130,45 @@
       "@id": "https://hearthhoneybakery.com/about/#webpage",
       "url": "https://hearthhoneybakery.com/about/",
       "name": "Meet Megan Jackman, Owner and Baker | Hearth & Honey Bakery",
-      "description": "Megan Jackman is the baker and owner behind Hearth & Honey, a small-batch home bakery in Draper, Utah. Every order is baked by her, for you.",
-      "isPartOf": { "@id": "https://hearthhoneybakery.com/#website" },
-      "about": { "@id": "https://hearthhoneybakery.com/#megan" },
+      "description": "Megan Jackman is the baker and owner behind Hearth & Honey, a small-batch home bakery in Draper, Utah, making hand-rolled cinnamon rolls to order.",
+      "isPartOf": {
+        "@id": "https://hearthhoneybakery.com/#website"
+      },
+      "about": {
+        "@id": "https://hearthhoneybakery.com/#megan"
+      },
       "primaryImageOfPage": "https://hearthhoneybakery.com/assets/img/megan-portrait-800.jpg",
       "inLanguage": "en-US",
       "datePublished": "2026-09-06",
-      "dateModified": "2026-09-06"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
       "@id": "https://hearthhoneybakery.com/about/#breadcrumb",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://hearthhoneybakery.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Meet Megan", "item": "https://hearthhoneybakery.com/about/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hearthhoneybakery.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Meet Megan",
+          "item": "https://hearthhoneybakery.com/about/"
+        }
       ]
     }
   ]
 }
 </script>
-</head>
-<body>
+</head><body>
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="Hearth &amp; Honey" width="160" height="64"></a>
+    <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="Hearth &amp; Honey home" width="160" height="64"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <svg class="nav-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
         <path class="bar bar--top" d="M4 7h16"/>
@@ -121,7 +180,7 @@
     <nav id="site-nav" class="site-nav" aria-label="Site">
       <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/menu/">Menu</a></li>
+        <li><a href="/menu/">Cinnamon Rolls</a></li>
         <li><a href="/about/" aria-current="page">Meet Megan</a></li>
         <li><a class="button button--primary" href="/order/">Order</a></li>
       </ul>
@@ -142,19 +201,20 @@
       <div>
         <p class="eyebrow">The baker</p>
         <h1 id="about-title">Meet Megan</h1>
-        <!-- BIO: expand this section whenever Megan is ready. Keep the first paragraph short; it is what search engines quote. -->
+        <!-- BIO: expand this section whenever Megan is ready. Keep the first paragraph short; it is what search engines quote.
+             Voice: the site speaks as "we" (Hearth & Honey) and talks about Megan by name. -->
         <p class="lede">Megan Jackman is the baker, owner, and glaze-drizzler behind Hearth &amp; Honey.</p>
-        <p>She bakes in small batches from her home kitchen in Draper, Utah, which means every order gets her full attention, from the first proof to the last swirl of glaze. When you order, you're talking to her directly. She'll confirm a date, bake that day, and meet you somewhere around Draper to hand it over.</p>
+        <p>Megan bakes in small batches from her home kitchen in Draper, Utah, which means every order gets her full attention, from the first proof to the last swirl of glaze. When you order from us, Megan reads your order herself, confirms your date, and bakes your rolls fresh for pickup or delivery.</p>
 
         <h2>Why "Hearth &amp; Honey"?</h2>
-        <p><em>Hearth</em> for the home kitchen everything comes out of. <em>Honey</em> for the sweet stuff, and for that warm, sticky, golden feeling of pulling apart a cinnamon roll while it's still steaming.</p>
+        <p><em>Hearth</em> for the home kitchen everything comes out of. <em>Honey</em> for the sweet stuff, and for that warm, sticky, golden feeling of pulling apart a cinnamon roll.</p>
 
         <h2>What to expect</h2>
         <ul>
           <li>Real ingredients: flour, butter, eggs, cream, brown sugar, cinnamon, vanilla.</li>
           <li>Made to order, never from a freezer case.</li>
           <li>A reply from Megan herself, usually within a day.</li>
-          <li>A meet-up spot around Draper that works for both of you.</li>
+          <li>Pickup at our set pickup location, or delivery anywhere in Salt Lake and Utah counties.</li>
         </ul>
 
         <div class="cta-row cta-row--after">
@@ -171,27 +231,43 @@
   <div class="wrap site-footer__inner">
     <div class="site-footer__brand">
       <img src="/assets/img/logo.svg" alt="Hearth &amp; Honey" width="200" height="80" loading="lazy">
-      <p>Small-batch cinnamon rolls, baked at home in Draper, Utah, and handed over in person.</p>
+      <p>Hand-rolled cinnamon rolls, baked to order in a home kitchen in Draper, Utah.</p>
     </div>
     <div>
       <h2>Order or say hi</h2>
-      <ul>
-        <li><a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a></li>
-        <li><a href="https://www.instagram.com/hearth.honey.bakery/">@hearth.honey.bakery</a></li>
-        <li>Draper, Utah. Orders are handed over in person.</li>
+      <ul class="contact-list">
+        <li>
+          <a class="contact-link" href="mailto:orders@hearthhoneybakery.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg>
+            <span><span class="contact-link__label">Email</span> <span class="contact-link__value">orders@<wbr>hearthhoneybakery.com</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="contact-link" href="https://www.instagram.com/hearth.honey.bakery/">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span><span class="contact-link__label">Instagram</span> <span class="contact-link__value">@hearth.honey.bakery</span></span>
+          </a>
+        </li>
+        <li>
+          <p class="contact-link contact-link--static">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <span><span class="contact-link__label">Pickup or delivery</span> <span class="contact-link__value">Delivery anywhere in Salt Lake and Utah counties</span></span>
+          </p>
+        </li>
       </ul>
     </div>
     <div>
       <h2>Pages</h2>
       <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/menu/">Menu</a></li>
+        <li><a href="/menu/">Cinnamon Rolls</a></li>
         <li><a href="/about/">Meet Megan</a></li>
         <li><a href="/order/">Order</a></li>
+        <li><a href="/policies/">Ordering terms and privacy</a></li>
       </ul>
     </div>
     <div class="site-footer__small">
-      <p>Made in a home kitchen that is not licensed or inspected by the Utah Department of Agriculture and Food or a local health department.</p>
+      <p>Made in a home kitchen under Utah's Home Consumption and Homemade Food Act (Utah Code Title 4, Chapter 5a). Not for resale. Processed and prepared without state or local inspection. This food is not certified, licensed, regulated, or inspected by the Utah Department of Agriculture and Food, a local health department, or any state, county, or city agency.</p>
       <p>© 2026 Hearth &amp; Honey Bakery. Made with butter, cinnamon, and a lot of care. <a href="/policies/">Privacy, accessibility, and ordering terms</a>.</p>
     </div>
   </div>

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const SITE = 'https://hearthhoneybakery.com';
-const SKIP = new Set(['node_modules', 'tools', 'docs', '.git']);
+const SKIP = new Set(['node_modules', 'tools', 'docs', '.git', 'dist', 'functions', '.wrangler']);
 
 function htmlFiles(dir) {
   return readdirSync(dir).flatMap((name) => {

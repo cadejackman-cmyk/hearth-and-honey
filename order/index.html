@@ -7,7 +7,7 @@
 <!-- Google Analytics: see /assets/js/analytics.js -->
 <script src="/assets/js/analytics.js"></script>
 <title>Order Cinnamon Rolls in Draper, Utah | Hearth &amp; Honey Bakery</title>
-<meta name="description" content="Order hand-rolled cinnamon rolls from Hearth &amp; Honey in Draper, Utah. Fill in a quick form to email your order, or message us on Instagram. Meet-up pickup around Draper.">
+<meta name="description" content="Order hand-rolled cinnamon rolls from Hearth &amp; Honey: half-dozen minimum, $31.99 a dozen, at least 2 days' notice. Pickup, or delivery in Salt Lake and Utah counties.">
 <link rel="canonical" href="https://hearthhoneybakery.com/order/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#C84C5A">
@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="Hearth &amp; Honey Bakery">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Order Cinnamon Rolls in Draper, Utah | Hearth &amp; Honey Bakery">
-<meta property="og:description" content="Email your order in one tap or message us on Instagram. Meet-up pickup around Draper, Utah.">
+<meta property="og:description" content="Send your cinnamon roll order straight to us. Half-dozen minimum, pickup or delivery in Salt Lake and Utah counties.">
 <meta property="og:url" content="https://hearthhoneybakery.com/order/">
 <meta property="og:image" content="https://hearthhoneybakery.com/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Hearth &amp; Honey wordmark beside an illustrated cinnamon roll">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Order Cinnamon Rolls in Draper, Utah | Hearth &amp; Honey Bakery">
-<meta name="twitter:description" content="Email your order in one tap or message us on Instagram. Meet-up pickup around Draper, Utah.">
+<meta name="twitter:description" content="Send your cinnamon roll order straight to us. Half-dozen minimum, pickup or delivery in Salt Lake and Utah counties.">
 <meta name="twitter:image" content="https://hearthhoneybakery.com/assets/img/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -45,26 +45,68 @@
       "@type": "Bakery",
       "@id": "https://hearthhoneybakery.com/#bakery",
       "name": "Hearth & Honey Bakery",
-      "alternateName": ["Hearth & Honey", "Hearth and Honey"],
-      "description": "Small-batch home bakery in Draper, Utah, known for hand-rolled cinnamon rolls. Order by email or Instagram DM; orders are handed off at a public meet-up spot around Draper.",
+      "alternateName": [
+        "Hearth & Honey",
+        "Hearth and Honey"
+      ],
+      "description": "Small-batch home bakery in Draper, Utah, making hand-rolled cinnamon rolls to order. Half-dozen minimum, at least 2 days' notice. Pickup at a set location or delivery anywhere in Salt Lake and Utah counties.",
       "url": "https://hearthhoneybakery.com/",
       "email": "orders@hearthhoneybakery.com",
-      "logo": { "@type": "ImageObject", "url": "https://hearthhoneybakery.com/assets/img/logo-600.png", "width": 600, "height": 240 },
-      "image": ["https://hearthhoneybakery.com/assets/img/og-image.png", "https://hearthhoneybakery.com/assets/img/cinnamon-roll-1200.png"],
-      "address": { "@type": "PostalAddress", "addressLocality": "Draper", "addressRegion": "UT", "postalCode": "84020", "addressCountry": "US" },
-      "areaServed": { "@type": "City", "name": "Draper", "sameAs": "https://en.wikipedia.org/wiki/Draper,_Utah" },
-      "sameAs": ["https://www.instagram.com/hearth.honey.bakery/"],
-      "founder": { "@id": "https://hearthhoneybakery.com/#megan" },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hearthhoneybakery.com/assets/img/logo-600.png",
+        "width": 600,
+        "height": 240
+      },
+      "image": [
+        "https://hearthhoneybakery.com/assets/img/og-image.png",
+        "https://hearthhoneybakery.com/assets/img/cinnamon-roll-1200.png"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Draper",
+        "addressRegion": "UT",
+        "postalCode": "84020",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Salt Lake County, Utah",
+          "sameAs": "https://en.wikipedia.org/wiki/Salt_Lake_County,_Utah"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Utah County, Utah",
+          "sameAs": "https://en.wikipedia.org/wiki/Utah_County,_Utah"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/hearth.honey.bakery/"
+      ],
+      "founder": {
+        "@id": "https://hearthhoneybakery.com/#megan"
+      },
       "servesCuisine": "Baked goods",
+      "priceRange": "$",
       "hasMenu": "https://hearthhoneybakery.com/menu/",
-      "potentialAction": { "@type": "OrderAction", "target": "https://hearthhoneybakery.com/order/", "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModePickUp" }
+      "potentialAction": {
+        "@type": "OrderAction",
+        "target": "https://hearthhoneybakery.com/order/",
+        "deliveryMethod": [
+          "http://purl.org/goodrelations/v1#DeliveryModePickUp",
+          "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"
+        ]
+      }
     },
     {
       "@type": "Person",
       "@id": "https://hearthhoneybakery.com/#megan",
       "name": "Megan Jackman",
       "jobTitle": "Owner and baker",
-      "worksFor": { "@id": "https://hearthhoneybakery.com/#bakery" },
+      "worksFor": {
+        "@id": "https://hearthhoneybakery.com/#bakery"
+      },
       "image": "https://hearthhoneybakery.com/assets/img/megan-portrait-800.jpg",
       "url": "https://hearthhoneybakery.com/about/"
     },
@@ -73,7 +115,9 @@
       "@id": "https://hearthhoneybakery.com/#website",
       "url": "https://hearthhoneybakery.com/",
       "name": "Hearth & Honey Bakery",
-      "publisher": { "@id": "https://hearthhoneybakery.com/#bakery" },
+      "publisher": {
+        "@id": "https://hearthhoneybakery.com/#bakery"
+      },
       "inLanguage": "en-US"
     },
     {
@@ -81,43 +125,115 @@
       "@id": "https://hearthhoneybakery.com/order/#webpage",
       "url": "https://hearthhoneybakery.com/order/",
       "name": "Order Cinnamon Rolls in Draper, Utah | Hearth & Honey Bakery",
-      "description": "Order hand-rolled cinnamon rolls from Hearth & Honey in Draper, Utah. Fill in a quick form to email your order, or message us on Instagram. Meet-up pickup around Draper.",
-      "isPartOf": { "@id": "https://hearthhoneybakery.com/#website" },
-      "about": { "@id": "https://hearthhoneybakery.com/#bakery" },
+      "description": "Order hand-rolled cinnamon rolls from Hearth & Honey: half-dozen minimum, $31.99 a dozen, at least 2 days' notice. Pickup, or delivery in Salt Lake and Utah counties.",
+      "isPartOf": {
+        "@id": "https://hearthhoneybakery.com/#website"
+      },
+      "about": {
+        "@id": "https://hearthhoneybakery.com/#bakery"
+      },
       "primaryImageOfPage": "https://hearthhoneybakery.com/assets/img/og-image.png",
       "inLanguage": "en-US",
       "datePublished": "2026-09-06",
-      "dateModified": "2026-09-06"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
       "@id": "https://hearthhoneybakery.com/order/#breadcrumb",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://hearthhoneybakery.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Order", "item": "https://hearthhoneybakery.com/order/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hearthhoneybakery.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Order",
+          "item": "https://hearthhoneybakery.com/order/"
+        }
       ]
     },
     {
       "@type": "FAQPage",
       "@id": "https://hearthhoneybakery.com/order/#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "How far ahead should I order?", "acceptedAnswer": { "@type": "Answer", "text": "Please give at least 2 days' notice. Megan bakes to order and confirms the exact date when she replies." } },
-        { "@type": "Question", "name": "Where do we meet?", "acceptedAnswer": { "@type": "Answer", "text": "At a public spot around Draper, Utah, agreed when Megan confirms your order." } },
-        { "@type": "Question", "name": "Do you deliver or ship?", "acceptedAnswer": { "@type": "Answer", "text": "Meet-up handoff only. There is no shipping." } },
-        { "@type": "Question", "name": "What about allergens?", "acceptedAnswer": { "@type": "Answer", "text": "Cinnamon rolls contain wheat, milk, and eggs. Everything is made in a home kitchen that is not allergen-free." } },
-        { "@type": "Question", "name": "How do I pay?", "acceptedAnswer": { "@type": "Answer", "text": "Megan confirms payment details along with your order date." } }
+        {
+          "@type": "Question",
+          "name": "How much notice do you need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least 2 days' notice is required for every order; this is a requirement, not a request. If you need rolls sooner, rush orders are available for an additional fee. Email orders@hearthhoneybakery.com to ask about a rush order."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much do they cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "$4.49 per roll and $31.99 per dozen. A half dozen is $26.94. The minimum order is a half dozen, and online orders come in half-dozen steps (6, 12, 18, 24 rolls and so on). Delivery and rush fees are extra."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is pickup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pickup is at our set pickup location. We are finalizing the exact spot and will post it on this site soon; until then, we include it when we confirm your order."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you deliver?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We deliver anywhere in Salt Lake County and Utah County. A delivery fee based on distance is added to your order. Email orders@hearthhoneybakery.com to ask what the delivery fee would be for your address. We do not ship."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I cancel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cancel by email more than 24 hours before your scheduled pickup or delivery. Orders cannot be cancelled within 24 hours of the scheduled pickup or delivery time; if you cancel inside that window, 50% of the order total will be charged."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should I store them?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep rolls in the fridge until you are ready to eat them. To warm one up, microwave it for about 15 seconds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about allergens?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cinnamon rolls contain wheat, milk, and eggs. They are made in a home kitchen that also handles peanuts, tree nuts, and other common allergens."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We confirm your total and how to pay when we confirm your order. No payment is taken on this website."
+          }
+        }
       ]
     }
   ]
 }
 </script>
-</head>
-<body>
+</head><body>
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="Hearth &amp; Honey" width="160" height="64"></a>
+    <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="Hearth &amp; Honey home" width="160" height="64"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <svg class="nav-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
         <path class="bar bar--top" d="M4 7h16"/>
@@ -129,7 +245,7 @@
     <nav id="site-nav" class="site-nav" aria-label="Site">
       <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/menu/">Menu</a></li>
+        <li><a href="/menu/">Cinnamon Rolls</a></li>
         <li><a href="/about/">Meet Megan</a></li>
         <li><a class="button button--primary" href="/order/" aria-current="page">Order</a></li>
       </ul>
@@ -140,79 +256,142 @@
 <main id="main" tabindex="-1">
 
   <div class="wrap wrap--narrow page-hero">
-    <h1>Order from Hearth &amp; Honey</h1>
-    <p class="lede">Two ways to order, both easy. Fill out the form and it opens an email to us with everything filled in, or skip it and message us on Instagram. Either way, Megan replies personally to confirm a date, a meet-up spot, and payment.</p>
+    <h1>Order cinnamon rolls</h1>
+    <p class="lede">Fill out the form and your order comes straight to us. No email app needed. We reply by email to confirm your date, total, and payment. Your order is confirmed once we reply.</p>
+    <ul class="quick-facts">
+      <li><strong>Half-dozen minimum.</strong> Order in half-dozen steps: 6, 12, 18, 24 rolls and so on.</li>
+      <li><strong>At least 2 days' notice is required.</strong> Need them sooner? <a href="mailto:orders@hearthhoneybakery.com?subject=Rush%20order%20question">Email us about a rush order</a> (additional fee).</li>
+      <li><strong>Pickup or delivery.</strong> Delivery anywhere in Salt Lake and Utah counties, with a fee based on distance. <a href="mailto:orders@hearthhoneybakery.com?subject=Delivery%20fee%20question">Email us for a delivery quote</a>.</li>
+    </ul>
   </div>
 
   <section class="section section--tight" aria-labelledby="form-title">
     <div class="wrap wrap--narrow">
-      <form id="order-form" class="form order-form" action="mailto:orders@hearthhoneybakery.com" method="post" enctype="text/plain" novalidate>
+      <form id="order-form" class="form order-form" action="/api/order" method="post" novalidate>
         <fieldset>
           <legend id="form-title">Your order</legend>
+          <p class="hint">All fields are required unless marked optional.</p>
           <div class="form">
             <div id="order-errors" class="error-summary" tabindex="-1" hidden></div>
 
             <div class="form__row">
               <div class="field">
                 <label for="name">Your name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required aria-required="true" aria-describedby="name-error">
-                <p id="name-error" class="error" aria-live="polite"></p>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-required="true" aria-describedby="name-error">
+                <p id="name-error" class="error"></p>
               </div>
               <div class="field">
                 <label for="email">Your email</label>
-                <p id="email-hint" class="hint">So Megan can reply.</p>
-                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-required="true" aria-describedby="email-hint email-error">
-                <p id="email-error" class="error" aria-live="polite"></p>
+                <p id="email-hint" class="hint">We send your confirmation here.</p>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-required="true" aria-describedby="email-hint email-error">
+                <p id="email-error" class="error"></p>
               </div>
             </div>
 
             <div class="form__row">
               <div class="field">
-                <label for="item">What would you like?</label>
-                <select id="item" name="item" required aria-required="true" aria-describedby="item-error">
-                  <option value="cinnamon-rolls">Cinnamon Rolls</option>
-                  <option value="something-else">Something else (tell us in the notes)</option>
-                </select>
-                <p id="item-error" class="error" aria-live="polite"></p>
-              </div>
-              <div class="field">
-                <label for="quantity">How many?</label>
-                <p id="quantity-hint" class="hint">Not sure? Put a rough number and Megan will help.</p>
-                <input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" step="1" required aria-required="true" aria-describedby="quantity-hint quantity-error">
-                <p id="quantity-error" class="error" aria-live="polite"></p>
-              </div>
-            </div>
-
-            <div class="form__row">
-              <div class="field">
-                <label for="date">When would you like them?</label>
-                <p id="date-hint" class="hint">Please give at least 2 days' notice.</p>
-                <input id="date" name="date" type="date" required aria-required="true" aria-describedby="date-hint date-error">
-                <p id="date-error" class="error" aria-live="polite"></p>
+                <label for="phone">Phone <span class="hint">(optional)</span></label>
+                <p id="phone-hint" class="hint">Handy on pickup or delivery day.</p>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="phone-hint phone-error">
+                <p id="phone-error" class="error"></p>
               </div>
               <div class="field">
                 <label for="instagram">Instagram handle <span class="hint">(optional)</span></label>
-                <p id="instagram-hint" class="hint">If you'd rather we reply by DM.</p>
-                <input id="instagram" name="instagram" type="text" autocomplete="off" aria-describedby="instagram-hint instagram-error">
-                <p id="instagram-error" class="error" aria-live="polite"></p>
+                <p id="instagram-hint" class="hint">If you would rather hear from us by DM.</p>
+                <input id="instagram" name="instagram" type="text" autocomplete="off" maxlength="60" aria-describedby="instagram-hint instagram-error">
+                <p id="instagram-error" class="error"></p>
               </div>
             </div>
 
+            <div class="form__row">
+              <div class="field">
+                <label for="quantity">How many rolls?</label>
+                <p id="quantity-hint" class="hint">Half-dozen minimum. More than 6 dozen? See bulk orders below.</p>
+                <select id="quantity" name="quantity" required aria-required="true" aria-describedby="quantity-hint quantity-error">
+                  <option value="">Choose a quantity</option>
+                  <option value="6">Half dozen (6 rolls) · $26.94</option>
+                  <option value="12">1 dozen (12 rolls) · $31.99</option>
+                  <option value="18">1½ dozen (18 rolls) · $58.93</option>
+                  <option value="24">2 dozen (24 rolls) · $63.98</option>
+                  <option value="30">2½ dozen (30 rolls) · $90.92</option>
+                  <option value="36">3 dozen (36 rolls) · $95.97</option>
+                  <option value="42">3½ dozen (42 rolls) · $122.91</option>
+                  <option value="48">4 dozen (48 rolls) · $127.96</option>
+                  <option value="54">4½ dozen (54 rolls) · $154.90</option>
+                  <option value="60">5 dozen (60 rolls) · $159.95</option>
+                  <option value="66">5½ dozen (66 rolls) · $186.89</option>
+                  <option value="72">6 dozen (72 rolls) · $191.94</option>
+                </select>
+                <p id="quantity-error" class="error"></p>
+              </div>
+              <div class="field">
+                <label for="date">What day would you like them?</label>
+                <p id="date-hint" class="hint">At least 2 days' notice is required.</p>
+                <input id="date" name="date" type="date" required aria-required="true" aria-describedby="date-hint date-error">
+                <p id="date-error" class="error"></p>
+              </div>
+            </div>
+
+            <fieldset class="choice" aria-describedby="fulfillment-error">
+              <legend class="choice__legend">Pickup or delivery?</legend>
+              <div class="choice__options">
+                <div class="choice__option">
+                  <input id="fulfillment-pickup" name="fulfillment" type="radio" value="pickup" aria-describedby="fulfillment-pickup-hint">
+                  <label for="fulfillment-pickup">Pickup</label>
+                  <p id="fulfillment-pickup-hint" class="hint">At our set pickup location. We share the exact spot when we confirm your order.</p>
+                </div>
+                <div class="choice__option">
+                  <input id="fulfillment-delivery" name="fulfillment" type="radio" value="delivery" aria-describedby="fulfillment-delivery-hint">
+                  <label for="fulfillment-delivery">Delivery</label>
+                  <p id="fulfillment-delivery-hint" class="hint">Anywhere in Salt Lake or Utah counties. A delivery fee based on distance is added; we confirm it by email.</p>
+                </div>
+              </div>
+              <p id="fulfillment-error" class="error"></p>
+            </fieldset>
+
+            <div id="address-field" class="field" hidden>
+              <label for="address">Delivery address</label>
+              <p id="address-hint" class="hint">Street address and city, in Salt Lake or Utah County.</p>
+              <textarea id="address" name="address" rows="2" autocomplete="street-address" maxlength="300" aria-describedby="address-hint address-error"></textarea>
+              <p id="address-error" class="error"></p>
+            </div>
+
+            <p class="order-total">Price for your rolls: <output id="order-total" for="quantity">choose a quantity</output></p>
+
             <div class="field">
               <label for="notes">Anything else? <span class="hint">(optional)</span></label>
-              <p id="notes-hint" class="hint">Occasion, allergies, meet-up preferences, or the thing you have in mind.</p>
-              <textarea id="notes" name="notes" rows="4" aria-describedby="notes-hint notes-error"></textarea>
-              <p id="notes-error" class="error" aria-live="polite"></p>
+              <p id="notes-hint" class="hint">Occasion, preferred time, allergies, or delivery instructions.</p>
+              <textarea id="notes" name="notes" rows="4" maxlength="2000" aria-describedby="notes-hint notes-error"></textarea>
+              <p id="notes-error" class="error"></p>
+            </div>
+
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field field--check">
+              <div class="check">
+                <input id="agree" name="agree" type="checkbox" value="yes" required aria-required="true" aria-describedby="agree-error">
+                <label for="agree">I have read the <a href="/policies/#terms">ordering terms</a>. I understand that at least 2 days' notice is required, that cancelling within 24 hours of pickup or delivery costs 50% of the order total, and that these rolls are homemade food that is not for resale and not inspected by the state or a local health department.</label>
+              </div>
+              <p id="agree-error" class="error"></p>
+            </div>
+
+            <div class="field">
+              <p id="turnstile-label" class="field__label">Security check</p>
+              <p id="turnstile-hint" class="hint">Cloudflare checks that you are a person. It usually finishes on its own; if a checkbox appears, select it.</p>
+              <div id="turnstile" class="turnstile" data-sitekey="0x4AAAAAAGtJqGGLjw-CgqV3"></div>
+              <p id="turnstile-error" class="error" aria-live="polite"></p>
             </div>
 
             <div class="cta-row">
-              <button class="button button--primary" type="submit">Open my order email</button>
-              <p class="hint hint--inline">This opens your mail app with the order filled in. Nothing is sent until you press send.</p>
+              <button id="order-submit" class="button button--primary" type="submit">Send my order</button>
             </div>
-            <p id="order-status" class="status" role="status" aria-live="polite"></p>
+            <p id="order-status" class="status" role="status"></p>
 
             <div id="order-copy" class="copy-panel" hidden>
-              <p><strong>Email didn't open?</strong> Copy the details below and send them to <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a>.</p>
+              <p><strong>Your order did not go through.</strong> Nothing was lost: copy the details below and email them to <a id="order-copy-mailto" href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a>.</p>
               <label for="order-copy-text" class="visually-hidden">Your order details</label>
               <textarea id="order-copy-text" readonly></textarea>
               <div><button id="order-copy-button" class="button button--secondary" type="button">Copy order details</button></div>
@@ -221,10 +400,25 @@
         </fieldset>
       </form>
 
+      <div id="order-done" class="done-panel" tabindex="-1" hidden>
+        <h2 id="order-done-title">Thank you! Your order request is in.</h2>
+        <p id="order-done-text">We will email you to confirm your date, total, and payment. Your order is confirmed once we reply.</p>
+        <p>Questions in the meantime? Email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a>.</p>
+      </div>
+
       <div class="order-fallback notes">
-        <p><strong>Email us your order.</strong> Send what you'd like, how many, the date, and your name to <a href="mailto:orders@hearthhoneybakery.com?subject=Order%20request">orders@hearthhoneybakery.com</a>.</p>
+        <p><strong>The order form needs JavaScript.</strong> Email your order instead: how many rolls (half-dozen minimum), the day, pickup or delivery (with your address), and your name, to <a href="mailto:orders@hearthhoneybakery.com?subject=Order%20request">orders@hearthhoneybakery.com</a>.</p>
         <p>Or <a href="https://ig.me/m/hearth.honey.bakery">message us on Instagram</a>.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--band" aria-labelledby="bulk-title">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow">Special occasions</p>
+      <h2 id="bulk-title">Bulk orders</h2>
+      <p>Baking for a birthday, shower, wedding brunch, reunion, or holiday get-together? For more than 6 dozen rolls, or anything special, email <a href="mailto:orders@hearthhoneybakery.com?subject=Bulk%20order%20for%20a%20special%20occasion">orders@hearthhoneybakery.com</a> with the date, how many rolls, the occasion, and pickup or delivery. Please reach out early; large orders may need more than 2 days' notice.</p>
+      <a class="button button--secondary" href="mailto:orders@hearthhoneybakery.com?subject=Bulk%20order%20for%20a%20special%20occasion">Ask about a bulk order</a>
     </div>
   </section>
 
@@ -233,7 +427,7 @@
       <div>
         <p class="eyebrow">Prefer Instagram?</p>
         <h2 id="dm-title">Send us a DM instead.</h2>
-        <p>Tell us what you'd like, how many, and when. Megan reads every message.</p>
+        <p>Tell us how many rolls, what day, and pickup or delivery. We read every message.</p>
       </div>
       <a class="button button--light" href="https://ig.me/m/hearth.honey.bakery">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -250,24 +444,36 @@
       </div>
       <div class="faq">
         <div>
-          <h3>How far ahead should I order?</h3>
-          <p>Please give at least 2 days' notice. Megan bakes to order and confirms the exact date when she replies.</p>
+          <h3>How much notice do you need?</h3>
+          <p>At least 2 days' notice is required for every order; this is a requirement, not a request. If you need rolls sooner, rush orders are available for an additional fee. Email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a> to ask about a rush order.</p>
         </div>
         <div>
-          <h3>Where do we meet?</h3>
-          <p>At a public spot around Draper, Utah, agreed when Megan confirms your order.</p>
+          <h3>How much do they cost?</h3>
+          <p>$4.49 per roll and $31.99 per dozen. A half dozen is $26.94. The minimum order is a half dozen, and online orders come in half-dozen steps (6, 12, 18, 24 rolls and so on). Delivery and rush fees are extra.</p>
         </div>
         <div>
-          <h3>Do you deliver or ship?</h3>
-          <p>Meet-up handoff only. There is no shipping.</p>
+          <h3>Where is pickup?</h3>
+          <p>Pickup is at our set pickup location. We are finalizing the exact spot and will post it on this site soon; until then, we include it when we confirm your order.</p>
+        </div>
+        <div>
+          <h3>Do you deliver?</h3>
+          <p>Yes. We deliver anywhere in Salt Lake County and Utah County. A delivery fee based on distance is added to your order. Email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a> to ask what the delivery fee would be for your address. We do not ship.</p>
+        </div>
+        <div>
+          <h3>Can I cancel?</h3>
+          <p>Cancel by email more than 24 hours before your scheduled pickup or delivery. Orders cannot be cancelled within 24 hours of the scheduled pickup or delivery time; if you cancel inside that window, 50% of the order total will be charged.</p>
+        </div>
+        <div>
+          <h3>How should I store them?</h3>
+          <p>Keep rolls in the fridge until you are ready to eat them. To warm one up, microwave it for about 15 seconds.</p>
         </div>
         <div>
           <h3>What about allergens?</h3>
-          <p>Cinnamon rolls contain wheat, milk, and eggs. Everything is made in a home kitchen that is not allergen-free.</p>
+          <p>Cinnamon rolls contain wheat, milk, and eggs. They are made in a home kitchen that also handles peanuts, tree nuts, and other common allergens.</p>
         </div>
         <div>
           <h3>How do I pay?</h3>
-          <p>Megan confirms payment details along with your order date.</p>
+          <p>We confirm your total and how to pay when we confirm your order. No payment is taken on this website.</p>
         </div>
       </div>
     </div>
@@ -279,27 +485,43 @@
   <div class="wrap site-footer__inner">
     <div class="site-footer__brand">
       <img src="/assets/img/logo.svg" alt="Hearth &amp; Honey" width="200" height="80" loading="lazy">
-      <p>Small-batch cinnamon rolls, baked at home in Draper, Utah, and handed over in person.</p>
+      <p>Hand-rolled cinnamon rolls, baked to order in a home kitchen in Draper, Utah.</p>
     </div>
     <div>
       <h2>Order or say hi</h2>
-      <ul>
-        <li><a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a></li>
-        <li><a href="https://www.instagram.com/hearth.honey.bakery/">@hearth.honey.bakery</a></li>
-        <li>Draper, Utah. Orders are handed over in person.</li>
+      <ul class="contact-list">
+        <li>
+          <a class="contact-link" href="mailto:orders@hearthhoneybakery.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg>
+            <span><span class="contact-link__label">Email</span> <span class="contact-link__value">orders@<wbr>hearthhoneybakery.com</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="contact-link" href="https://www.instagram.com/hearth.honey.bakery/">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span><span class="contact-link__label">Instagram</span> <span class="contact-link__value">@hearth.honey.bakery</span></span>
+          </a>
+        </li>
+        <li>
+          <p class="contact-link contact-link--static">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <span><span class="contact-link__label">Pickup or delivery</span> <span class="contact-link__value">Delivery anywhere in Salt Lake and Utah counties</span></span>
+          </p>
+        </li>
       </ul>
     </div>
     <div>
       <h2>Pages</h2>
       <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/menu/">Menu</a></li>
+        <li><a href="/menu/">Cinnamon Rolls</a></li>
         <li><a href="/about/">Meet Megan</a></li>
         <li><a href="/order/">Order</a></li>
+        <li><a href="/policies/">Ordering terms and privacy</a></li>
       </ul>
     </div>
     <div class="site-footer__small">
-      <p>Made in a home kitchen that is not licensed or inspected by the Utah Department of Agriculture and Food or a local health department.</p>
+      <p>Made in a home kitchen under Utah's Home Consumption and Homemade Food Act (Utah Code Title 4, Chapter 5a). Not for resale. Processed and prepared without state or local inspection. This food is not certified, licensed, regulated, or inspected by the Utah Department of Agriculture and Food, a local health department, or any state, county, or city agency.</p>
       <p>© 2026 Hearth &amp; Honey Bakery. Made with butter, cinnamon, and a lot of care. <a href="/policies/">Privacy, accessibility, and ordering terms</a>.</p>
     </div>
   </div>

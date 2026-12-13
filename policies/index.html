@@ -7,7 +7,7 @@
 <!-- Google Analytics: see /assets/js/analytics.js -->
 <script src="/assets/js/analytics.js"></script>
 <title>Privacy, Accessibility, and Ordering Terms | Hearth &amp; Honey Bakery</title>
-<meta name="description" content="How Hearth &amp; Honey handles your information, our accessibility commitment, and the plain-language terms for ordering from our home bakery in Draper, Utah.">
+<meta name="description" content="How Hearth &amp; Honey handles your information, our accessibility goals, and the terms for ordering from our home bakery in Draper, Utah: notice, cancellations, pickup, delivery, and food disclosures.">
 <link rel="canonical" href="https://hearthhoneybakery.com/policies/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#C84C5A">
@@ -16,7 +16,7 @@
 <meta property="og:site_name" content="Hearth &amp; Honey Bakery">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Privacy, Accessibility, and Ordering Terms | Hearth &amp; Honey Bakery">
-<meta property="og:description" content="How we handle your information, our accessibility commitment, and plain-language ordering terms.">
+<meta property="og:description" content="How we handle your information, our accessibility goals, and our ordering terms.">
 <meta property="og:url" content="https://hearthhoneybakery.com/policies/">
 <meta property="og:image" content="https://hearthhoneybakery.com/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="Hearth &amp; Honey wordmark beside an illustrated cinnamon roll">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy, Accessibility, and Ordering Terms | Hearth &amp; Honey Bakery">
-<meta name="twitter:description" content="How we handle your information, our accessibility commitment, and plain-language ordering terms.">
+<meta name="twitter:description" content="How we handle your information, our accessibility goals, and our ordering terms.">
 <meta name="twitter:image" content="https://hearthhoneybakery.com/assets/img/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -42,26 +42,68 @@
       "@type": "Bakery",
       "@id": "https://hearthhoneybakery.com/#bakery",
       "name": "Hearth & Honey Bakery",
-      "alternateName": ["Hearth & Honey", "Hearth and Honey"],
-      "description": "Small-batch home bakery in Draper, Utah, known for hand-rolled cinnamon rolls. Order by email or Instagram DM; orders are handed off at a public meet-up spot around Draper.",
+      "alternateName": [
+        "Hearth & Honey",
+        "Hearth and Honey"
+      ],
+      "description": "Small-batch home bakery in Draper, Utah, making hand-rolled cinnamon rolls to order. Half-dozen minimum, at least 2 days' notice. Pickup at a set location or delivery anywhere in Salt Lake and Utah counties.",
       "url": "https://hearthhoneybakery.com/",
       "email": "orders@hearthhoneybakery.com",
-      "logo": { "@type": "ImageObject", "url": "https://hearthhoneybakery.com/assets/img/logo-600.png", "width": 600, "height": 240 },
-      "image": ["https://hearthhoneybakery.com/assets/img/og-image.png", "https://hearthhoneybakery.com/assets/img/cinnamon-roll-1200.png"],
-      "address": { "@type": "PostalAddress", "addressLocality": "Draper", "addressRegion": "UT", "postalCode": "84020", "addressCountry": "US" },
-      "areaServed": { "@type": "City", "name": "Draper", "sameAs": "https://en.wikipedia.org/wiki/Draper,_Utah" },
-      "sameAs": ["https://www.instagram.com/hearth.honey.bakery/"],
-      "founder": { "@id": "https://hearthhoneybakery.com/#megan" },
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://hearthhoneybakery.com/assets/img/logo-600.png",
+        "width": 600,
+        "height": 240
+      },
+      "image": [
+        "https://hearthhoneybakery.com/assets/img/og-image.png",
+        "https://hearthhoneybakery.com/assets/img/cinnamon-roll-1200.png"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Draper",
+        "addressRegion": "UT",
+        "postalCode": "84020",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Salt Lake County, Utah",
+          "sameAs": "https://en.wikipedia.org/wiki/Salt_Lake_County,_Utah"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Utah County, Utah",
+          "sameAs": "https://en.wikipedia.org/wiki/Utah_County,_Utah"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/hearth.honey.bakery/"
+      ],
+      "founder": {
+        "@id": "https://hearthhoneybakery.com/#megan"
+      },
       "servesCuisine": "Baked goods",
+      "priceRange": "$",
       "hasMenu": "https://hearthhoneybakery.com/menu/",
-      "potentialAction": { "@type": "OrderAction", "target": "https://hearthhoneybakery.com/order/", "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModePickUp" }
+      "potentialAction": {
+        "@type": "OrderAction",
+        "target": "https://hearthhoneybakery.com/order/",
+        "deliveryMethod": [
+          "http://purl.org/goodrelations/v1#DeliveryModePickUp",
+          "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"
+        ]
+      }
     },
     {
       "@type": "Person",
       "@id": "https://hearthhoneybakery.com/#megan",
       "name": "Megan Jackman",
       "jobTitle": "Owner and baker",
-      "worksFor": { "@id": "https://hearthhoneybakery.com/#bakery" },
+      "worksFor": {
+        "@id": "https://hearthhoneybakery.com/#bakery"
+      },
       "image": "https://hearthhoneybakery.com/assets/img/megan-portrait-800.jpg",
       "url": "https://hearthhoneybakery.com/about/"
     },
@@ -70,7 +112,9 @@
       "@id": "https://hearthhoneybakery.com/#website",
       "url": "https://hearthhoneybakery.com/",
       "name": "Hearth & Honey Bakery",
-      "publisher": { "@id": "https://hearthhoneybakery.com/#bakery" },
+      "publisher": {
+        "@id": "https://hearthhoneybakery.com/#bakery"
+      },
       "inLanguage": "en-US"
     },
     {
@@ -78,31 +122,44 @@
       "@id": "https://hearthhoneybakery.com/policies/#webpage",
       "url": "https://hearthhoneybakery.com/policies/",
       "name": "Privacy, Accessibility, and Ordering Terms | Hearth & Honey Bakery",
-      "description": "How Hearth & Honey handles your information, our accessibility commitment, and the plain-language terms for ordering from our home bakery in Draper, Utah.",
-      "isPartOf": { "@id": "https://hearthhoneybakery.com/#website" },
-      "about": { "@id": "https://hearthhoneybakery.com/#bakery" },
+      "description": "How Hearth & Honey handles your information, our accessibility goals, and the terms for ordering from our home bakery in Draper, Utah: notice, cancellations, pickup, delivery, and food disclosures.",
+      "isPartOf": {
+        "@id": "https://hearthhoneybakery.com/#website"
+      },
+      "about": {
+        "@id": "https://hearthhoneybakery.com/#bakery"
+      },
       "inLanguage": "en-US",
       "datePublished": "2026-09-06",
-      "dateModified": "2026-09-06"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
       "@id": "https://hearthhoneybakery.com/policies/#breadcrumb",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://hearthhoneybakery.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Policies", "item": "https://hearthhoneybakery.com/policies/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://hearthhoneybakery.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Policies",
+          "item": "https://hearthhoneybakery.com/policies/"
+        }
       ]
     }
   ]
 }
 </script>
-</head>
-<body>
+</head><body>
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="Hearth &amp; Honey" width="160" height="64"></a>
+    <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="Hearth &amp; Honey home" width="160" height="64"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <svg class="nav-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
         <path class="bar bar--top" d="M4 7h16"/>
@@ -114,7 +171,7 @@
     <nav id="site-nav" class="site-nav" aria-label="Site">
       <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/menu/">Menu</a></li>
+        <li><a href="/menu/">Cinnamon Rolls</a></li>
         <li><a href="/about/">Meet Megan</a></li>
         <li><a class="button button--primary" href="/order/">Order</a></li>
       </ul>
@@ -126,29 +183,70 @@
 
   <div class="wrap wrap--narrow page-hero">
     <h1>The small print</h1>
-    <p class="lede">Three short things: how we handle your information, our accessibility commitment, and what to expect when you order. Written in plain language on purpose.</p>
-    <p>Last updated September 6, 2026.</p>
+    <p class="lede">Three short things: our ordering terms, how we handle your information, and our accessibility goals. Written in plain language on purpose.</p>
+    <p>Last updated December 12, 2026.</p>
+    <nav aria-label="On this page">
+      <ul class="toc">
+        <li><a href="#terms">Ordering terms</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
+      </ul>
+    </nav>
   </div>
 
-  <section class="section section--tight" aria-labelledby="privacy-title">
+  <section class="section section--tight" aria-labelledby="terms">
     <div class="wrap wrap--narrow prose">
-      <h2 id="privacy-title">Privacy</h2>
-      <h3>What this website collects on its own</h3>
-      <p>There are no accounts and nothing to sign up for. The order form runs entirely in your browser and opens your own email app; nothing is sent to us until you press send in that app. What the site does collect is usage statistics, described next.</p>
+      <h2 id="terms" tabindex="-1">Ordering terms</h2>
+      <h3>An order is a request until we confirm it</h3>
+      <p>When you send the order form, email us, or message us, that is an order request. We reply by email to confirm the quantity, date, pickup or delivery, total, and payment. Your order is confirmed once we reply.</p>
+      <h3>Prices and quantities</h3>
+      <p>Cinnamon rolls are $4.49 per roll and $31.99 per dozen. A half dozen is $26.94. The minimum order is a half dozen, and online orders come in half-dozen steps (6, 12, 18, 24 rolls and so on): whole dozens are $31.99 each, and an extra half dozen is $26.94. Delivery and rush fees are extra. If a price changes, the price in our confirmation is the price you pay.</p>
+      <h3>Notice and rush orders</h3>
+      <p>Everything is baked to order, and at least 2 days' notice is required for every order. Rush orders with less notice may be possible for an additional fee. Email <a href="mailto:orders@hearthhoneybakery.com?subject=Rush%20order%20question">orders@hearthhoneybakery.com</a> to ask about a rush order before you count on one.</p>
+      <h3>Pickup</h3>
+      <p>Pick up at our set pickup location. We are finalizing the exact spot and will post it here soon; until then, we include it when we confirm your order. Please arrive at the time we agree on. If you are running late, let us know as early as you can.</p>
+      <h3>Delivery</h3>
+      <p>We deliver anywhere in Salt Lake County and Utah County. A delivery fee based on distance is added to your order total. Email <a href="mailto:orders@hearthhoneybakery.com?subject=Delivery%20fee%20question">orders@hearthhoneybakery.com</a> to ask what the delivery fee would be for your address. Rolls are delivered by us in person; we do not ship.</p>
+      <h3>Cancellations</h3>
+      <p>To cancel, email us more than 24 hours before your scheduled pickup or delivery time. Orders cannot be cancelled within 24 hours of the scheduled pickup or delivery; if you cancel inside that window, 50% of the order total will be charged. To change an order, email us as soon as you can and we will do our best to adjust.</p>
+      <h3>Payment</h3>
+      <p>We confirm your total and how to pay when we confirm your order. No payment is taken on this website.</p>
+      <h3>Storage</h3>
+      <p>Keep rolls in the fridge until you are ready to eat them. To warm one up, microwave it for about 15 seconds.</p>
+      <h3>Allergens</h3>
+      <p>Cinnamon rolls contain wheat, milk, and eggs. They are made in a home kitchen that also handles peanuts, tree nuts, and other common allergens, so please do not order if you have a severe food allergy.</p>
+      <h3>Homemade food disclosure</h3>
+      <p>Hearth &amp; Honey operates under Utah's Home Consumption and Homemade Food Act (Utah Code Title 4, Chapter 5a). Under that law:</p>
+      <ul>
+        <li>Our rolls are made in a home kitchen. They are not certified, licensed, regulated, or inspected by the Utah Department of Agriculture and Food, a local health department, or any state, county, or city agency.</li>
+        <li>They are processed and prepared without state or local inspection.</li>
+        <li>They are <strong>not for resale</strong>. They are sold only within Utah, directly to you, for your own personal or home consumption. We cannot sell to restaurants, stores, or other commercial establishments.</li>
+      </ul>
+      <p>By placing an order you confirm that you understand this disclosure.</p>
+      <h3>This site</h3>
+      <p>The words, illustrations, photos, and logo on this site belong to Hearth &amp; Honey Bakery. Please ask before reusing them. We may update these terms; the date at the top of the page tells you when. Orders already confirmed keep the terms that applied when we confirmed them.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight section--band" aria-labelledby="privacy">
+    <div class="wrap wrap--narrow prose">
+      <h2 id="privacy" tabindex="-1">Privacy</h2>
+      <h3>What the order form collects</h3>
+      <p>When you send the order form, we receive your name, email, the order details, pickup or delivery, and, if you give them, your delivery address, phone number, Instagram handle, and notes. The form sends this to our order email inbox, hosted by Microsoft 365, so we can reply. We use it only to confirm, bake, and hand over or deliver your order. We do not sell it, and we share it only with the services listed below that carry or store the message.</p>
+      <h3>Security check</h3>
+      <p>The order form uses <a href="https://www.cloudflare.com/application-services/products/turnstile/">Cloudflare Turnstile</a> to tell people from spam bots. Turnstile looks at signals from your browser to do that; it does not set advertising cookies or track you across sites. See <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Cloudflare's Turnstile privacy addendum</a>.</p>
       <h3>Analytics and cookies</h3>
-      <p>We use <a href="https://marketingplatform.google.com/about/analytics/">Google Analytics</a> to learn how people find and use the site: which pages are visited, roughly where visitors are, and what kind of device they use. To do that, Google sets cookies (named <code>_ga</code> and <code>_ga_…</code>) that last up to two years and let it recognize a returning browser. Google receives this data and handles it under <a href="https://policies.google.com/privacy">Google's privacy policy</a>; see also <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>. We do not use it for advertising and we do not combine it with anything you email us.</p>
-      <p>You can opt out by installing the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>, by blocking cookies for this site in your browser, or by using a content blocker. The site works exactly the same either way.</p>
+      <p>We use <a href="https://marketingplatform.google.com/about/analytics/">Google Analytics</a> to learn how people find and use the site: which pages are visited, roughly where visitors are, and what kind of device they use. To do that, Google sets cookies (named <code>_ga</code> and <code>_ga_…</code>) that last up to two years and let it recognize a returning browser. Google receives this data and handles it under <a href="https://policies.google.com/privacy">Google's privacy policy</a>; see also <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>. We do not use it for advertising, and we do not combine it with your order.</p>
+      <p>You can opt out by installing the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>, by blocking cookies for this site in your browser, or by using a content blocker. The site works the same either way.</p>
       <p>Our host, Cloudflare, also keeps a cookie-free count of page views by country. It does not identify you or follow you to other sites. See <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>.</p>
-      <h3>What you send us</h3>
-      <p>When you email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a> or message us on Instagram, we receive what you choose to send: usually your name, how to reach you, and your order. We use it only to reply, confirm, and fulfill your order. We do not sell it, and we do not share it with anyone except the services that carry the message itself.</p>
       <h3>Services that carry your message or serve this site</h3>
       <ul>
-        <li>Email is hosted by Microsoft 365, under <a href="https://privacy.microsoft.com/privacystatement">Microsoft's privacy statement</a>.</li>
+        <li>This site and its order form run on Cloudflare Pages, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>. Like most hosts, Cloudflare may briefly log your IP address and request details for security and operation.</li>
+        <li>Order emails are sent and stored with Microsoft 365, under <a href="https://privacy.microsoft.com/privacystatement">Microsoft's privacy statement</a>, and may also be delivered to the baker's personal email.</li>
         <li>Instagram messages are handled by Meta, under <a href="https://privacycenter.instagram.com/policy">Meta's privacy policy</a>.</li>
-        <li>This site is served by GitHub Pages through Cloudflare. Like most hosts, they may log your IP address and request details briefly for security and operation, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
       </ul>
       <h3>How long we keep it</h3>
-      <p>We keep order messages only as long as we need them for your order and our basic business records, then delete them. If you want your messages deleted sooner, email us and we will.</p>
+      <p>We keep order messages only as long as we need them for your order and our basic business records, then delete them. If you want your information deleted sooner, email us and we will.</p>
       <h3>Children</h3>
       <p>This site is not directed at children under 13, and we do not knowingly collect information from them.</p>
       <h3>Questions</h3>
@@ -156,42 +254,22 @@
     </div>
   </section>
 
-  <section class="section section--tight section--band" aria-labelledby="a11y-title">
+  <section class="section section--tight" aria-labelledby="accessibility">
     <div class="wrap wrap--narrow prose">
-      <h2 id="a11y-title">Accessibility</h2>
-      <p>We want everyone to be able to read this site and place an order. The site is built to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
-      <h3>What that means in practice</h3>
+      <h2 id="accessibility" tabindex="-1">Accessibility</h2>
+      <p>We want everyone to be able to read this site and place an order. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+      <h3>What we aim for</h3>
       <ul>
         <li>Every page works with a keyboard alone, with a visible focus indicator and a skip link.</li>
-        <li>Text and controls meet or exceed the required color contrast.</li>
+        <li>Text and controls meet the required color contrast.</li>
         <li>Images have text alternatives, and decorative graphics are hidden from screen readers.</li>
         <li>Form fields have labels, hints, and error messages that assistive technology announces.</li>
         <li>Animation is turned off for people who have asked their device to reduce motion.</li>
         <li>Text can be resized to 200 percent without loss of content.</li>
       </ul>
-      <p>The site was last checked on September 6, 2026 with automated tools (axe and Lighthouse) and a keyboard walkthrough of every page. We know of no outstanding issues.</p>
+      <p>We check the site with automated tools (axe and Lighthouse) and by walking through every page with a keyboard. Automated tools cannot catch everything, and the order form's security check is provided by Cloudflare, so we cannot promise that every part works perfectly for everyone.</p>
       <h3>Tell us if something is in your way</h3>
-      <p>If any part of this site is hard to use, email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a> and tell us what happened. We will fix it as quickly as we can, and in the meantime we are happy to take your order by email or Instagram in whatever form works for you.</p>
-    </div>
-  </section>
-
-  <section class="section section--tight" aria-labelledby="terms-title">
-    <div class="wrap wrap--narrow prose">
-      <h2 id="terms-title">Ordering terms</h2>
-      <h3>An order is a request until we confirm it</h3>
-      <p>When you email or message us, that is a request. Megan replies to confirm the item, quantity, date, meet-up spot, and payment details. Your order is confirmed when she says so.</p>
-      <h3>Lead time</h3>
-      <p>Everything is baked to order. Please give at least 2 days' notice. If you need something sooner, ask, and we will tell you honestly whether it is possible.</p>
-      <h3>Payment</h3>
-      <p>Megan confirms the price and how to pay when she confirms your order. There are no online payments on this site.</p>
-      <h3>Pickup</h3>
-      <p>Orders are handed over in person at a public meet-up spot around Draper, Utah, at the time we agree on. We do not ship. If you are running late or cannot make it, let us know as early as you can so we can find another time.</p>
-      <h3>Changes and cancellations</h3>
-      <p>Need to change or cancel? Email or message us as soon as you know. The earlier we hear from you, the easier it is to adjust.</p>
-      <h3>Allergens and food safety</h3>
-      <p>Cinnamon rolls contain wheat, milk, and eggs. Everything is made in a home kitchen that is not allergen-free, so please do not order if you have a severe allergy. All products are made in a home kitchen that is not licensed or inspected by the Utah Department of Agriculture and Food or a local health department, as permitted under the Utah Food Freedom Act. Baked goods are best the day they are handed over.</p>
-      <h3>This site</h3>
-      <p>The words, illustrations, photos, and logo on this site belong to Hearth &amp; Honey Bakery. Please ask before reusing them. We may update these terms; the date at the top of the page tells you when.</p>
+      <p>If any part of this site is hard to use, email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a> and tell us what happened. We will work to fix it, and in the meantime we are happy to take your order by email or Instagram in whatever form works for you.</p>
     </div>
   </section>
 
@@ -201,27 +279,43 @@
   <div class="wrap site-footer__inner">
     <div class="site-footer__brand">
       <img src="/assets/img/logo.svg" alt="Hearth &amp; Honey" width="200" height="80" loading="lazy">
-      <p>Small-batch cinnamon rolls, baked at home in Draper, Utah, and handed over in person.</p>
+      <p>Hand-rolled cinnamon rolls, baked to order in a home kitchen in Draper, Utah.</p>
     </div>
     <div>
       <h2>Order or say hi</h2>
-      <ul>
-        <li><a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a></li>
-        <li><a href="https://www.instagram.com/hearth.honey.bakery/">@hearth.honey.bakery</a></li>
-        <li>Draper, Utah. Orders are handed over in person.</li>
+      <ul class="contact-list">
+        <li>
+          <a class="contact-link" href="mailto:orders@hearthhoneybakery.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></svg>
+            <span><span class="contact-link__label">Email</span> <span class="contact-link__value">orders@<wbr>hearthhoneybakery.com</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="contact-link" href="https://www.instagram.com/hearth.honey.bakery/">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span><span class="contact-link__label">Instagram</span> <span class="contact-link__value">@hearth.honey.bakery</span></span>
+          </a>
+        </li>
+        <li>
+          <p class="contact-link contact-link--static">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <span><span class="contact-link__label">Pickup or delivery</span> <span class="contact-link__value">Delivery anywhere in Salt Lake and Utah counties</span></span>
+          </p>
+        </li>
       </ul>
     </div>
     <div>
       <h2>Pages</h2>
       <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/menu/">Menu</a></li>
+        <li><a href="/menu/">Cinnamon Rolls</a></li>
         <li><a href="/about/">Meet Megan</a></li>
         <li><a href="/order/">Order</a></li>
+        <li><a href="/policies/">Ordering terms and privacy</a></li>
       </ul>
     </div>
     <div class="site-footer__small">
-      <p>Made in a home kitchen that is not licensed or inspected by the Utah Department of Agriculture and Food or a local health department.</p>
+      <p>Made in a home kitchen under Utah's Home Consumption and Homemade Food Act (Utah Code Title 4, Chapter 5a). Not for resale. Processed and prepared without state or local inspection. This food is not certified, licensed, regulated, or inspected by the Utah Department of Agriculture and Food, a local health department, or any state, county, or city agency.</p>
       <p>© 2026 Hearth &amp; Honey Bakery. Made with butter, cinnamon, and a lot of care. <a href="/policies/">Privacy, accessibility, and ordering terms</a>.</p>
     </div>
   </div>

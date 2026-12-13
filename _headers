@@ -1,0 +1,16 @@
+# Response headers for Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/headers/).
+# The CSP's sha256 is the one-line inline script in every page's <head> that swaps no-js for js.
+# If that line changes, recompute the hash. challenges.cloudflare.com is Turnstile (order form bot check).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-eTOJgkjUMR9tZ2EpyJgH2GtlrxRBMVJXAQkWKiuHspg=' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://*.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://challenges.cloudflare.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/*
+  Cache-Control: public, max-age=2592000

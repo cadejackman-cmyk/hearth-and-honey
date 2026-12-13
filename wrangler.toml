@@ -1,0 +1,13 @@
+# Cloudflare Pages settings for hearthhoneybakery.com. With this file in the repo, these values
+# win over the dashboard for plain variables. Secrets (TURNSTILE_SECRET_KEY, MS_TENANT_ID,
+# MS_CLIENT_ID, MS_CLIENT_SECRET) are NOT kept here: set them in the dashboard under
+# Workers & Pages → hearth-and-honey → Settings → Variables and Secrets, for Production and Preview.
+name = "hearth-and-honey"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[vars]
+MAIL_FROM = "orders@hearthhoneybakery.com"
+MAIL_TO = "megangjackman@gmail.com"
+MAIL_CC = "orders@hearthhoneybakery.com"
+TURNSTILE_HOSTNAMES = "hearthhoneybakery.com,www.hearthhoneybakery.com,hearth-and-honey.pages.dev,.hearth-and-honey.pages.dev"

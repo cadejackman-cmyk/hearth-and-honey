@@ -1,7 +1,7 @@
 {
   "name": "Hearth & Honey Bakery",
   "short_name": "Hearth & Honey",
-  "description": "Hand-rolled cinnamon rolls from a small-batch home bakery in Draper, Utah.",
+  "description": "Hand-rolled cinnamon rolls baked to order in Draper, Utah. Pickup, or delivery in Salt Lake and Utah counties.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#FAF3E8",

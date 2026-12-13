@@ -1,4 +1,7 @@
-// Tiny static server that mimics GitHub Pages: clean URLs, index.html per folder, 404.html for misses.
+// Tiny static server that mimics Cloudflare Pages: clean URLs, index.html per folder, 404.html for misses.
+// POST /api/order is a stand-in for functions/api/order.js: it answers ok, or 502 when the name contains
+// "fail", so the form's success and fallback paths can be tested without Microsoft 365. For the real
+// function locally, use: npx wrangler pages dev (see README).
 // Run alone: npm run serve  (http://127.0.0.1:8080)   Used by the verify scripts on a random port.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -16,6 +19,16 @@ const isFile = async (p) => { try { return (await stat(p)).isFile(); } catch { r
 export function startServer(port = 0) {
   const server = createServer(async (req, res) => {
     const path = decodeURIComponent(new URL(req.url, 'http://local').pathname);
+    if (path === '/api/order') {
+      let body = '';
+      for await (const chunk of req) body += chunk;
+      let data = {};
+      try { data = JSON.parse(body); } catch { /* empty */ }
+      const fail = req.method !== 'POST' || String(data.name || '').includes('fail') || !data.turnstileToken;
+      res.writeHead(fail ? 502 : 200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify(fail ? { ok: false, message: 'Your order could not be sent.' } : { ok: true }));
+      return;
+    }
     if (path.includes('..')) { res.writeHead(400); res.end(); return; }
     let file = join(ROOT, path);
     if (path.endsWith('/')) file = join(file, 'index.html');
