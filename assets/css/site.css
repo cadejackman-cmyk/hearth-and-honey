@@ -476,6 +476,8 @@ legend { font-family: var(--font-display); font-size: var(--step-2); font-weight
   background: none; border: 0; border-radius: var(--radius-sm); text-decoration: underline; cursor: pointer;
 }
 .review__edit:hover { color: var(--red-deep); }
+.rush { padding: var(--space-2) var(--space-3); background: var(--cream); border-left: 4px solid var(--honey); border-radius: var(--radius-sm); }
+.rush__note { margin: 0 0 0.5rem; font-size: var(--step--1); }
 .before-send { padding: var(--space-2) var(--space-3); background: var(--cream); border-left: 4px solid var(--honey); border-radius: var(--radius-sm); font-size: var(--step--1); }
 .before-send__title { margin: 0 0 0.35rem; font-weight: 700; }
 .before-send ul { margin: 0; padding-left: 1.1rem; }

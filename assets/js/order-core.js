@@ -8,6 +8,9 @@
 export const ORDER_EMAIL = 'orders@hearthhoneybakery.com';
 export const PRODUCT = 'Cinnamon Rolls';
 export const LEAD_DAYS = 2; // Required notice in days. Policies, FAQ, and menu copy state the same number.
+// Earliest day the form accepts at all. Days from here up to LEAD_DAYS are rush requests (extra fee,
+// confirmed only if Megan can fit them in); the customer must tick a box acknowledging that.
+export const RUSH_MIN_DAYS = 1;
 export const NOTES_MAX = 2000;
 // Date of the Terms of Use / Privacy wording the customer agrees to. Keep in step with the
 // "Last updated" date on /policies/ so each inquiry email records which version was accepted.
@@ -44,6 +47,11 @@ export function minOrderDate(today = utahToday(), leadDays = LEAD_DAYS) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+/** True when the day is allowed but sooner than the required notice, so the inquiry is a rush request. */
+export function isRush(date, today = utahToday()) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= minOrderDate(today, RUSH_MIN_DAYS) && date < minOrderDate(today);
+}
+
 /** 'YYYY-MM-DD' -> 'Saturday, September 12, 2026', parsed as a local date so it never shifts a day. */
 export function formatDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
@@ -66,6 +74,7 @@ export function normalizeOrder(f = {}) {
   return {
     occasion: str(f.occasion),
     date: str(f.date),
+    rush: yes(f.rush),
     fulfillment: str(f.fulfillment),
     address: str(f.address),
     notes: str(f.notes),
@@ -84,7 +93,8 @@ export function validateOrder(raw, today = utahToday()) {
   if (!OCCASIONS[f.occasion]) errors.occasion = 'Please choose what the rolls are for.';
   if (!f.date) errors.date = 'Please pick the day you’d like your rolls.';
   else if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date)) errors.date = 'Please enter the date as YYYY-MM-DD.';
-  else if (f.date < minOrderDate(today)) errors.date = `At least ${LEAD_DAYS} days’ notice is required. The earliest day is ${formatDate(minOrderDate(today))}. For a rush order, email ${ORDER_EMAIL}.`;
+  else if (f.date < minOrderDate(today, RUSH_MIN_DAYS)) errors.date = `Please choose ${formatDate(minOrderDate(today, RUSH_MIN_DAYS))} or later.`;
+  else if (isRush(f.date, today) && !f.rush) errors.rush = `That day is less than ${LEAD_DAYS} days away, so it is a rush request. Please tick the box to confirm you understand the rush fee, or choose ${formatDate(minOrderDate(today))} or later.`;
   if (!FULFILLMENT[f.fulfillment]) errors.fulfillment = 'Please choose pickup or delivery.';
   else if (f.fulfillment === 'delivery' && f.address.length < 8) errors.address = 'Please enter the delivery address, including the city.';
   if (f.address.length > 300) errors.address = 'Please shorten the address to 300 characters or fewer.';
@@ -103,17 +113,19 @@ export function validateOrder(raw, today = utahToday()) {
  * Builds the email Megan receives from a validated inquiry. Plain text; the server escapes it for HTML.
  * `receivedAt` is when the server accepted it, recorded with the customer's consent.
  */
-export function buildOrderMail(raw, { receivedAt = new Date() } = {}) {
+export function buildOrderMail(raw, { receivedAt = new Date(), today = utahToday(receivedAt) } = {}) {
   const f = normalizeOrder(raw);
+  const rush = isRush(f.date, today);
   const when = formatDate(f.date);
   const oneLine = (s) => s.replace(/[\r\n]+/g, ' ');
   const how = FULFILLMENT[f.fulfillment];
-  const subject = oneLine(`Order inquiry: ${OCCASIONS[f.occasion]}, ${how.toLowerCase()} on ${when} (${f.name})`);
+  const subject = oneLine(`${rush ? 'RUSH ' : ''}Order inquiry: ${OCCASIONS[f.occasion]}, ${how.toLowerCase()} on ${when} (${f.name})`);
   const lines = [
     'New order inquiry from hearthhoneybakery.com',
     '',
     `Occasion: ${OCCASIONS[f.occasion]}`,
     `Date wanted: ${when}`,
+    rush ? `RUSH REQUEST: less than ${LEAD_DAYS} days' notice. The customer acknowledged the additional rush fee and that it is not confirmed until you reply.` : null,
     `Pickup or delivery: ${how}`,
     f.fulfillment === 'delivery' ? `Delivery address: ${oneLine(f.address)}` : null,
     '',

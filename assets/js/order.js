@@ -8,7 +8,7 @@
 // focus on the new question; a field with an error gets focus and announces its message through
 // aria-describedby. Nothing advances on its own: people move on with Continue (or Enter).
 import {
-  ORDER_EMAIL, OCCASIONS, FULFILLMENT, minOrderDate, formatDate, validateOrder, buildOrderMail,
+  ORDER_EMAIL, OCCASIONS, FULFILLMENT, RUSH_MIN_DAYS, minOrderDate, formatDate, isRush, utahToday, validateOrder, buildOrderMail,
 } from './order-core.js';
 
 const form = document.getElementById('order-form');
@@ -18,7 +18,7 @@ if (form) {
   const STEPS = ['occasion', 'date', 'fulfillment', 'details', 'contact', 'review'];
   const STEP_FIELDS = {
     occasion: ['occasion'],
-    date: ['date'],
+    date: ['date', 'rush'],
     fulfillment: ['fulfillment', 'address'],
     details: ['notes'],
     contact: ['name', 'email', 'phone'],
@@ -41,17 +41,19 @@ if (form) {
   const submit = $('order-submit');
   const status = $('order-status');
   const addressField = $('address-field');
+  const rushField = $('rush-field');
   const review = $('review-list');
   const copyPanel = $('order-copy');
   const copyText = $('order-copy-text');
   const copyButton = $('order-copy-button');
   const done = $('order-done');
 
-  control('date').min = minOrderDate();
+  control('date').min = minOrderDate(utahToday(), RUSH_MIN_DAYS);
 
   const read = () => ({
     occasion: checked('occasion'),
     date: control('date').value,
+    rush: control('rush').checked,
     fulfillment: checked('fulfillment'),
     address: control('address').value,
     notes: control('notes').value,
@@ -77,12 +79,19 @@ if (form) {
     if (!delivery) setFieldError('address', '');
   }
 
+  // A day sooner than the required notice is a rush request: show the note and its checkbox.
+  function updateRush() {
+    const rush = isRush(control('date').value);
+    rushField.hidden = !rush;
+    if (!rush) { control('rush').checked = false; setFieldError('rush', ''); }
+  }
+
   // ---- Review step: built with DOM nodes (never innerHTML) so customer text stays text.
   function buildReview() {
     const d = read();
     const rows = [
       ['Occasion', OCCASIONS[d.occasion] || '', 'occasion'],
-      ['Day', d.date ? formatDate(d.date) : '', 'date'],
+      ['Day', d.date ? `${formatDate(d.date)}${isRush(d.date) ? ' (rush request)' : ''}` : '', 'date'],
       ['Pickup or delivery', FULFILLMENT[d.fulfillment]
         ? `${FULFILLMENT[d.fulfillment]}${d.fulfillment === 'delivery' ? `\n${d.address.trim()}` : ''}` : '', 'fulfillment'],
       ['Details', d.notes.trim() || 'None', 'details'],
@@ -282,11 +291,13 @@ if (form) {
 
   form.addEventListener('change', (event) => {
     if (event.target.name === 'fulfillment') updateAddress();
+    if (event.target.name === 'date') updateRush();
   });
 
   // Clear a field's error as soon as it is corrected.
   form.addEventListener('input', (event) => {
     const key = event.target.name;
+    if (key === 'date') updateRush();
     if (!FIELDS.includes(key) || !errorFor(key).textContent) return;
     if (!validateOrder(read())[key]) setFieldError(key, '');
   });
@@ -303,6 +314,7 @@ if (form) {
   });
 
   updateAddress();
+  updateRush();
   form.classList.add('is-stepper');
   goTo(0, { focus: false, animate: false });
 }

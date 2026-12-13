@@ -169,10 +169,18 @@
         },
         {
           "@type": "Question",
+          "name": "What is the best way to reach you?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The order inquiry form on this page. It comes straight to Megan and is the fastest way to reach us, for regular orders, rush requests, and bulk orders alike."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How much notice do you need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At least 2 days' notice is required for every order; this is a requirement, not a request. If you need rolls sooner, rush orders are available for an additional fee. Email orders@hearthhoneybakery.com to ask about a rush order."
+            "text": "At least 2 days' notice is required for every order; this is a requirement, not a request. If you need rolls sooner, choose your day in the order form anyway: it becomes a rush request, available for an additional fee when our schedule allows. We let you know if we can make it."
           }
         },
         {
@@ -265,10 +273,10 @@
 
   <div class="wrap wrap--narrow page-hero">
     <h1>Order cinnamon rolls</h1>
-    <p class="lede">Tell us what you are celebrating and when. It takes about two minutes, and your inquiry comes straight to us. We reply by email to agree on how many rolls, your total, and payment. Your order is confirmed once we reply.</p>
+    <p class="lede">Tell us what you are celebrating and when. It takes about two minutes, and your inquiry comes straight to Megan. This form is the fastest way to reach us. We reply by email to agree on how many rolls, your total, and payment. Your order is confirmed once we reply.</p>
     <ul class="quick-facts">
       <li><strong>$4.49 a roll or $31.99 a dozen.</strong> Half-dozen minimum. We work out the exact count with you.</li>
-      <li><strong>At least 2 days' notice is required.</strong> Need them sooner? Rush orders are available for an additional fee; email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a> to ask.</li>
+      <li><strong>At least 2 days' notice is required.</strong> Need them sooner? Choose your day in the order form anyway: it becomes a rush request, available for an additional fee when our schedule allows.</li>
       <li><strong>Pickup or delivery.</strong> Delivery anywhere in Salt Lake and Utah counties, with a fee based on distance that we quote when we reply to your inquiry.</li>
     </ul>
   </div>
@@ -316,9 +324,17 @@
             <legend class="step__legend"><span class="step__count">Step 2 of 6</span> <span class="step__title" id="step-date-title" tabindex="-1">What day would you like them?</span></legend>
             <div class="field">
               <label for="date">Date</label>
-              <p id="date-hint" class="hint">At least 2 days' notice is required. Need them sooner? Rush orders are available for an additional fee; email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a> to ask.</p>
+              <p id="date-hint" class="hint">At least 2 days' notice is required. Need them sooner? Choose the day anyway and we will treat it as a rush request (additional fee).</p>
               <input id="date" name="date" type="date" required aria-required="true" aria-describedby="date-hint date-error">
               <p id="date-error" class="error"></p>
+            </div>
+            <div id="rush-field" class="field field--check rush" hidden>
+              <p id="rush-note" class="rush__note"><strong>That is a rush request.</strong> The day you chose is less than 2 days away. Rush orders cost an additional fee and depend on our schedule; we tell you the fee, and whether we can make it, when we reply.</p>
+              <div class="check">
+                <input id="rush" name="rush" type="checkbox" value="yes" aria-describedby="rush-note rush-error">
+                <label for="rush">I understand this is a rush request with an additional fee, and it is not confirmed until you reply.</label>
+              </div>
+              <p id="rush-error" class="error"></p>
             </div>
           </fieldset>
 
@@ -430,7 +446,7 @@
         <div id="order-done" class="done-panel" tabindex="-1" hidden>
           <h2 id="order-done-title">Thank you! Your inquiry is in.</h2>
           <p id="order-done-text">We will email you to agree on how many rolls, your total, and payment. Your order is confirmed once we reply.</p>
-          <p>Questions in the meantime? Email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a>.</p>
+          <p>Have a question or a change? Just reply to our email when it arrives.</p>
         </div>
 
         <div class="order-fallback notes">
@@ -445,7 +461,7 @@
     <div class="wrap wrap--narrow">
       <p class="eyebrow">Special occasions</p>
       <h2 id="bulk-title">Bulk orders</h2>
-      <p>Baking for a birthday, shower, wedding brunch, reunion, or holiday get-together? Choose the occasion in the form above and tell us roughly how many people you are serving, or email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a> with the date, the occasion, and pickup or delivery. Please reach out early; large orders may need more than 2 days' notice.</p>
+      <p>Baking for a birthday, shower, wedding brunch, reunion, or holiday get-together? Choose the occasion in the form above and tell us roughly how many people you are serving. Please reach out early; large orders may need more than 2 days' notice.</p>
       <a class="button button--secondary" href="#form-title">Start a bulk order inquiry</a>
     </div>
   </section>
@@ -476,8 +492,12 @@
           <p>Send the order inquiry form on this page: the occasion, the day, pickup or delivery, and how to reach you. It comes straight to us. We reply by email to agree on how many rolls, your total, and payment. Your order is confirmed once we reply.</p>
         </div>
         <div>
+          <h3>What is the best way to reach you?</h3>
+          <p>The order inquiry form on this page. It comes straight to Megan and is the fastest way to reach us, for regular orders, rush requests, and bulk orders alike.</p>
+        </div>
+        <div>
           <h3>How much notice do you need?</h3>
-          <p>At least 2 days' notice is required for every order; this is a requirement, not a request. If you need rolls sooner, rush orders are available for an additional fee. Email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a> to ask about a rush order.</p>
+          <p>At least 2 days' notice is required for every order; this is a requirement, not a request. If you need rolls sooner, choose your day in the order form anyway: it becomes a rush request, available for an additional fee when our schedule allows. We let you know if we can make it.</p>
         </div>
         <div>
           <h3>How much do they cost?</h3>

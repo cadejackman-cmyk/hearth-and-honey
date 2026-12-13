@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  OCCASIONS, TERMS_VERSION, minOrderDate, formatDate, formatUtahTime, validateOrder, buildOrderMail, normalizeOrder, utahToday,
+  OCCASIONS, TERMS_VERSION, isRush, minOrderDate, formatDate, formatUtahTime, validateOrder, buildOrderMail, normalizeOrder, utahToday,
 } from '../../assets/js/order-core.js';
 
 const today = new Date(2026, 8, 6); // Sunday, September 6, 2026 (local time)
@@ -63,10 +63,26 @@ test('delivery needs an address', () => {
   assert.match(validateOrder({ ...good, fulfillment: 'delivery', address: '' }, today).address, /delivery address/);
 });
 
-test('a too-soon date points to rush orders', () => {
+test('past days and today are refused; tomorrow is the earliest', () => {
+  assert.match(validateOrder({ ...good, date: '2026-09-06' }, today).date, /Monday, September 7, 2026 or later/);
+  assert.match(validateOrder({ ...good, date: '2020-01-01' }, today).date, /or later/);
+});
+
+test('a day inside the notice window is a rush request that must be acknowledged', () => {
+  assert.equal(isRush('2026-09-07', today), true);
+  assert.equal(isRush('2026-09-08', today), false);
+  assert.equal(isRush('2026-09-06', today), false, 'today is refused, not a rush');
   const errors = validateOrder({ ...good, date: '2026-09-07' }, today);
-  assert.match(errors.date, /September 8, 2026/);
-  assert.match(errors.date, /rush order/);
+  assert.equal(errors.date, undefined);
+  assert.match(errors.rush, /rush request/);
+  assert.deepEqual(validateOrder({ ...good, date: '2026-09-07', rush: true }, today), {});
+});
+
+test('a rush inquiry is flagged in the subject and body', () => {
+  const m = buildOrderMail({ ...good, date: '2026-09-07', rush: true }, { receivedAt: new Date(2026, 8, 6, 12), today });
+  assert.match(m.subject, /^RUSH Order inquiry:/);
+  assert.match(m.body, /RUSH REQUEST: less than 2 days' notice/);
+  assert.doesNotMatch(buildOrderMail(good, { today }).subject, /RUSH/);
 });
 
 test('bad email and bad phone are rejected', () => {

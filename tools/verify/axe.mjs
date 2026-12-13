@@ -69,8 +69,18 @@ const min = await page.locator('#date').getAttribute('min');
 check(min !== null, 'date field has a min set by script');
 await page.fill('#date', '2020-01-01');
 await next();
-check((await page.locator('#date-error').textContent()).includes('rush order'), 'too-soon date explains notice and rush orders');
+check((await page.locator('#date-error').textContent()).includes('or later'), 'a past day is refused');
+check(await page.locator('#rush-field').isHidden(), 'no rush note for a refused day');
 await page.fill('#date', min);
+check(await page.locator('#rush-field').isVisible(), 'a day under 2 days away shows the rush note');
+await next();
+check((await focusedId()) === 'rush', 'Continue without acknowledging the rush focuses its checkbox');
+check((await page.locator('#rush-error').textContent()).includes('rush request'), 'rush error explains the fee');
+await page.keyboard.press('Space');
+check(await page.locator('#rush').isChecked(), 'rush checkbox toggles with Space');
+const regular = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 3); return d.toLocaleDateString('en-CA'); });
+await page.fill('#date', regular);
+check(await page.locator('#rush-field').isHidden() && !(await page.locator('#rush').isChecked()), 'choosing a regular day hides and clears the rush box');
 await page.locator('#date').press('Enter');
 check((await visibleStep()) === 'fulfillment', 'Enter in the date field moves on');
 await page.locator('#step-back').click();
@@ -130,7 +140,7 @@ check((await page.locator('#order-done-text').textContent()).includes('sam@examp
 // Failure path: the copy-and-email fallback
 await page.goto(url + '/order/', { waitUntil: 'load' });
 await page.check('#occasion-home'); await next();
-await page.fill('#date', await page.locator('#date').getAttribute('min')); await next();
+await page.fill('#date', await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 3); return d.toLocaleDateString('en-CA'); })); await next();
 await page.check('#fulfillment-pickup'); await next();
 await next();
 await page.fill('#name', 'Sam fail'); await page.fill('#email', 'sam@example.com'); await next();
