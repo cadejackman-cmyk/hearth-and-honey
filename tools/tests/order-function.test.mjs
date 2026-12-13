@@ -42,7 +42,7 @@ test('valid order: verifies Turnstile, then sends through Graph to Megan with or
   assert.equal(ts.init.body.get('response'), 'tok');
   assert.equal(ts.init.body.get('remoteip'), '203.0.113.9');
   const send = calls.find((c) => c.url.includes('graph.microsoft.com'));
-  assert.equal(send.url, 'https://graph.microsoft.com/v1.0/users/orders%40hearthhoneybakery.com/sendMail');
+  assert.equal(send.url, 'https://graph.microsoft.com/v1.0/users/noreply%40hearthhoneybakery.com/sendMail');
   assert.equal(send.init.headers.Authorization, 'Bearer graph-token');
   const { message, saveToSentItems } = JSON.parse(send.init.body);
   assert.equal(saveToSentItems, true);
