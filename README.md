@@ -11,12 +11,12 @@ Plain HTML, one CSS file, a few small scripts, and one server function for the o
 | `index.html` | Home |
 | `menu/index.html` | Cinnamon Rolls page (prices, ingredients, allergens, storage). The URL stays `/menu/`. |
 | `about/index.html` | Meet Megan |
-| `order/index.html` | Order form, bulk orders, FAQ |
+| `order/index.html` | Order inquiry form (one question per step), bulk orders, FAQ |
 | `policies/index.html` | Ordering terms, privacy notice, accessibility statement |
 | `404.html` | Not-found page |
 | `assets/css/site.css` | All styling. Colors and type sizes are variables at the top. |
-| `assets/js/order-core.js` | **Order rules**: prices, quantities, notice, validation, email text. Used by the page *and* the server. |
-| `assets/js/order.js` | Order form behavior in the browser (Turnstile, price display, sending, fallback) |
+| `assets/js/order-core.js` | **Inquiry rules**: occasions, notice, validation, consent wording version, email text. Used by the page *and* the server. |
+| `assets/js/order.js` | Inquiry form behavior in the browser (steps, review, Turnstile, sending, fallback) |
 | `assets/js/site.js` | Mobile navigation |
 | `assets/js/analytics.js` | Google Analytics 4 config |
 | `functions/api/order.js` | Server function at `/api/order`: checks Turnstile, re-checks the order, emails it through Microsoft 365 |
@@ -29,14 +29,14 @@ Plain HTML, one CSS file, a few small scripts, and one server function for the o
 
 ## How the order form works
 
-1. The visitor fills in the form. `order.js` checks it in the browser and shows the price.
-2. Cloudflare Turnstile (free bot check) runs on the page and gives a one-time token.
-3. The form posts to `/api/order`. `functions/api/order.js` verifies the token with Cloudflare, re-checks the order with the same rules (`order-core.js`), and sends an email through Microsoft Graph:
+1. The visitor answers one question per step: the occasion, the day, pickup or delivery (and address), optional details, then name, email, and optional phone. `order.js` checks each step before moving on. There is no roll count; Megan agrees on it by email.
+2. The last step shows a review with Edit links and two required, unticked checkboxes: consent to be contacted about the inquiry, and agreement to the Terms of Use (with the homemade food disclosure) and Privacy Policy. Cloudflare Turnstile (free bot check) runs there and gives a one-time token.
+3. The form posts to `/api/order`. `functions/api/order.js` verifies the token with Cloudflare, re-checks the inquiry with the same rules (`order-core.js`), and sends an email through Microsoft Graph. The email ends with a consent record (what they agreed to, the Terms version date, and the time sent):
    - **From:** `noreply@hearthhoneybakery.com` (a shared mailbox)
    - **To:** `megangjackman@gmail.com`
    - **CC:** `orders@hearthhoneybakery.com`
    - **Reply-To:** the customer, so pressing Reply answers them directly.
-4. If sending fails, the visitor sees their order in a copy box with an email link, so nothing is lost.
+4. If sending fails, the visitor sees their inquiry in a copy box with an email link, so nothing is lost.
 
 Recipients live in `wrangler.toml` (`MAIL_TO`, `MAIL_CC`, `MAIL_FROM`). Secrets live only in Cloudflare (Workers & Pages → hearth-and-honey → Settings → Variables and Secrets), set for both Production and Preview:
 
@@ -58,21 +58,20 @@ If any secret is missing, the form says ordering is unavailable and shows the em
 **Set the pickup location** (when chosen). Search all pages for `set pickup location` and `finalizing the exact spot` and replace them with the spot. Places: Home step 3, Cinnamon Rolls notes, Order form hint and FAQ (also in the FAQ JSON near the top of `order/index.html`), Policies → Pickup, About → What to expect, and `llms.txt`.
 
 **Change prices.** Prices appear in several places, so change all of them together:
-- `assets/js/order-core.js`: `PRICE_PER_ROLL_CENTS`, `PRICE_PER_DOZEN_CENTS` (drives the form total and the email)
-- `order/index.html`: the price in each quantity `<option>`, the FAQ answer, and the FAQ JSON near the top
+- `assets/js/order-core.js`: `PRICING_NOTE` (the price reminder in each inquiry email)
+- `order/index.html`: the quick facts, the price line on the Details step, the FAQ answer, and the FAQ JSON near the top
 - `index.html`, `menu/index.html`: the price list, the hero line, and the `offers` in the JSON near the top
-- `policies/index.html` (Prices and quantities) and `llms.txt`
-- Then run `npm test` in `tools/`; the pricing test will tell you if the numbers disagree.
+- `policies/index.html` (Prices) and `llms.txt`
 
 **Change notice (lead time).** `LEAD_DAYS` in `order-core.js`, plus every "2 days' notice" in the pages and `llms.txt`.
 
-**Add a product later.** Add it to the Cinnamon Rolls page as a second card (copy the `card--feature` article), add it to the menu and product JSON, and then the order form needs an item choice again: add an `item` field to `order-core.js` (validation and email) and a `<select>` to the form. Rename the nav item "Cinnamon Rolls" to "Menu" in all six pages.
+**Add a product later.** Add it to the Cinnamon Rolls page as a second card (copy the `card--feature` article), add it to the menu and product JSON, and then add a "Which treat?" step to the inquiry form: an `item` field in `order-core.js` (validation and email) and a new step in `order/index.html` and `order.js` (`STEPS` and `STEP_FIELDS`). Rename the nav item "Cinnamon Rolls" to "Menu" in all six pages.
 
 **Swap in a real photo.** Every product card has a `PHOTO SLOT` comment. Put the photo in `assets/img/` (WebP or JPEG, about 800 px wide, under 150 KB) under a **new filename**, and replace the `<img>` as the comment shows.
 
 **Expand Megan's bio.** `about/index.html`, look for the `BIO` comment.
 
-**Legal text.** The homemade-food disclosure (footer, Cinnamon Rolls page, Policies, and the order-form checkbox) follows Utah Code 4-5a-104. Keep "Not for resale" and "Processed and prepared without state or local inspection" wherever it appears. Update the "Last updated" date on `/policies/` whenever you change policy text.
+**Legal text.** The homemade-food disclosure (footer, Cinnamon Rolls page, Policies, and the "Before you send" box on the order form) follows Utah Code 4-5a-104. Keep "Not for resale" and "Processed and prepared without state or local inspection" wherever it appears. Update the "Last updated" date on `/policies/` whenever you change policy text, and set `TERMS_VERSION` in `order-core.js` to the same date so each inquiry email records which version the customer accepted.
 
 ## Hosting (Cloudflare Pages)
 

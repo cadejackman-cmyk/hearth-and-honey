@@ -1,6 +1,6 @@
 # Hearth & Honey Bakery
 
-> Small-batch home bakery in Draper, Utah, run by owner and baker Megan Jackman. Makes one product: hand-rolled cinnamon rolls, baked to order. $4.49 per roll, $31.99 per dozen, half-dozen minimum. At least 2 days' notice is required. Pickup at a set pickup location, or delivery anywhere in Salt Lake and Utah counties for a distance-based fee. Order through the form at https://hearthhoneybakery.com/order/, by email (orders@hearthhoneybakery.com), or by Instagram DM (@hearth.honey.bakery).
+> Small-batch home bakery in Draper, Utah, run by owner and baker Megan Jackman. Makes one product: hand-rolled cinnamon rolls, baked to order. $4.49 per roll, $31.99 per dozen, half-dozen minimum. At least 2 days' notice is required. Pickup at a set pickup location, or delivery anywhere in Salt Lake and Utah counties for a distance-based fee. Send an order inquiry through the form at https://hearthhoneybakery.com/order/ (the bakery replies by email to agree on the number of rolls, total, and payment), by email (orders@hearthhoneybakery.com), or by Instagram DM (@hearth.honey.bakery).
 
 Key facts:
 - Business name: Hearth & Honey Bakery (also written "Hearth and Honey")
@@ -8,10 +8,10 @@ Key facts:
 - Location: Draper, Utah 84020, United States (home bakery; city only)
 - Product: Cinnamon Rolls (the only item on the menu for now)
 - Prices: $4.49 per roll; $31.99 per dozen; half dozen $26.94
-- Minimum order: a half dozen (6 rolls). Online orders are in half-dozen steps (6, 12, 18, 24 ...); single rolls cannot be ordered online
+- Minimum order: a half dozen (6 rolls). The exact number of rolls is agreed by email after the inquiry
 - Notice: at least 2 days' notice is required; rush orders are available for an additional fee by email
 - Fulfillment: pickup at a set location (exact spot to be announced), or delivery in Salt Lake County and Utah County with a distance-based fee quoted by email; no shipping
-- Bulk orders for special occasions (more than 6 dozen): by email
+- Bulk orders for special occasions: through the inquiry form or by email
 - Cancellations: not within 24 hours of the scheduled pickup or delivery; cancelling inside that window costs 50% of the order total
 - Storage: keep in the fridge until ready to eat; warm in the microwave for about 15 seconds
 - Legal: sold under Utah's Home Consumption and Homemade Food Act (Utah Code Title 4, Chapter 5a). Not for resale. Processed and prepared without state or local inspection. Not certified, licensed, regulated, or inspected by the Utah Department of Agriculture and Food or a local health department
@@ -25,8 +25,8 @@ Key facts:
 - [Home](https://hearthhoneybakery.com/): overview, prices, how ordering works, bulk orders
 - [Cinnamon Rolls](https://hearthhoneybakery.com/menu/): prices, ingredients, allergens, storage
 - [Meet Megan](https://hearthhoneybakery.com/about/): about the owner
-- [Order](https://hearthhoneybakery.com/order/): order form (sends the order directly to the bakery), bulk orders, FAQ
-- [Policies](https://hearthhoneybakery.com/policies/): ordering terms, privacy notice, accessibility statement
+- [Order](https://hearthhoneybakery.com/order/): order inquiry form (occasion, day, pickup or delivery, contact; sent directly to the bakery), bulk orders, FAQ
+- [Policies](https://hearthhoneybakery.com/policies/): Terms of Use, privacy notice, accessibility statement
 
 ## Optional
 

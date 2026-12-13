@@ -10,8 +10,9 @@ const env = {
   TURNSTILE_HOSTNAMES: 'hearthhoneybakery.com,.hearth-and-honey.pages.dev',
 };
 const order = () => ({
-  name: 'Sam <b>Lee</b>', email: 'sam@example.com', quantity: '12', fulfillment: 'delivery', address: '1 Main St, Provo',
-  date: minOrderDate(utahToday()), notes: 'Hi', agree: true, website: '', turnstileToken: 'tok',
+  occasion: 'work', date: minOrderDate(utahToday()), fulfillment: 'delivery', address: '1 Main St, Provo', notes: 'Hi',
+  name: 'Sam <b>Lee</b>', email: 'sam@example.com', phone: '', consentContact: true, agreeTerms: true,
+  website: '', turnstileToken: 'tok',
 });
 const req = (data, headers = {}) => new Request('https://hearthhoneybakery.com/api/order', {
   method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.9', ...headers }, body: JSON.stringify(data),
@@ -33,7 +34,7 @@ beforeEach(() => {
   };
 });
 
-test('valid order: verifies Turnstile, then sends through Graph to Megan with orders@ in CC', async () => {
+test('valid inquiry: verifies Turnstile, then sends through Graph to Megan with orders@ in CC', async () => {
   const res = await onRequestPost({ request: req(order()), env });
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { ok: true });
@@ -49,7 +50,8 @@ test('valid order: verifies Turnstile, then sends through Graph to Megan with or
   assert.deepEqual(message.toRecipients, [{ emailAddress: { address: 'megangjackman@gmail.com' } }]);
   assert.deepEqual(message.ccRecipients, [{ emailAddress: { address: 'orders@hearthhoneybakery.com' } }]);
   assert.equal(message.replyTo[0].emailAddress.address, 'sam@example.com');
-  assert.match(message.subject, /1 dozen \(12 rolls\) for delivery/);
+  assert.match(message.subject, /^Order inquiry: Work, school, or team event, delivery on /);
+  assert.match(message.body.content, /Consent recorded on the website/);
   assert.ok(message.body.content.includes('Sam &lt;b&gt;Lee&lt;/b&gt;'), 'customer text is HTML-escaped');
   assert.ok(!message.body.content.includes('<b>Lee'), 'no raw customer HTML');
 });
@@ -77,10 +79,11 @@ test('Turnstile token from another hostname or action is refused', async () => {
   assert.equal((await onRequestPost({ request: req(order()), env })).status, 200);
 });
 
-test('server re-validates: a single roll is rejected even with a good token', async () => {
-  const res = await onRequestPost({ request: req({ ...order(), quantity: '1' }), env });
+test('server re-validates: missing consent is rejected even with a good token', async () => {
+  const res = await onRequestPost({ request: req({ ...order(), consentContact: false, agreeTerms: false }), env });
   assert.equal(res.status, 422);
-  assert.ok((await res.json()).errors.quantity);
+  const { errors } = await res.json();
+  assert.ok(errors.consentContact && errors.agreeTerms);
   assert.ok(!calls.some((c) => c.url.includes('graph')));
 });
 

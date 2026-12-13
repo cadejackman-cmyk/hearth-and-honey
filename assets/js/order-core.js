@@ -1,41 +1,35 @@
-// Order rules shared by the browser (assets/js/order.js) and the server (functions/api/order.js).
+// Inquiry rules shared by the browser (assets/js/order.js) and the server (functions/api/order.js).
 // No DOM and no network here, so Node can unit-test it (tools/tests). Change a rule once, here,
 // and the form, the server check, and the email all follow.
+//
+// The form is an order *inquiry*: the customer tells us the occasion, the day, pickup or delivery,
+// and how to reach them. Megan replies to agree on how many rolls, the total, and payment.
 
 export const ORDER_EMAIL = 'orders@hearthhoneybakery.com';
 export const PRODUCT = 'Cinnamon Rolls';
 export const LEAD_DAYS = 2; // Required notice in days. Policies, FAQ, and menu copy state the same number.
-export const PRICE_PER_ROLL_CENTS = 449; // $4.49
-export const PRICE_PER_DOZEN_CENTS = 3199; // $31.99
-export const MIN_ROLLS = 6; // Half dozen
-export const STEP_ROLLS = 6; // Online orders are in half-dozen steps
-export const MAX_ROLLS_ONLINE = 72; // Six dozen. Bigger orders go through the bulk-order email.
 export const NOTES_MAX = 2000;
+// Date of the Terms of Use / Privacy wording the customer agrees to. Keep in step with the
+// "Last updated" date on /policies/ so each inquiry email records which version was accepted.
+export const TERMS_VERSION = 'December 13, 2026';
+export const PRICING_NOTE = '$4.49 per roll, $31.99 per dozen, half-dozen minimum';
+
+/** Why the customer is ordering. Keys are what the form sends; labels are what people read. */
+export const OCCASIONS = {
+  home: 'A treat for home',
+  celebration: 'Birthday or celebration',
+  holiday: 'Holiday or family gathering',
+  work: 'Work, school, or team event',
+  gift: 'A gift for someone',
+  other: 'Something else',
+};
 export const FULFILLMENT = { pickup: 'Pickup', delivery: 'Delivery' };
-
-/** Allowed quantities for the online form: 6, 12, 18 ... 72. */
-export const QUANTITIES = Array.from({ length: MAX_ROLLS_ONLINE / STEP_ROLLS }, (_, i) => (i + 1) * STEP_ROLLS);
-
-/** 6 -> 'Half dozen (6 rolls)', 12 -> '1 dozen (12 rolls)', 18 -> '1½ dozen (18 rolls)'. */
-export function quantityLabel(rolls) {
-  const dozens = Math.floor(rolls / 12);
-  const half = rolls % 12 === 6;
-  const name = dozens === 0 ? 'Half dozen' : `${dozens}${half ? '½' : ''} dozen`;
-  return `${name} (${rolls} rolls)`;
-}
-
-/** Price in cents: whole dozens at the dozen price, any extra rolls at the single-roll price. */
-export function priceCents(rolls) {
-  return Math.floor(rolls / 12) * PRICE_PER_DOZEN_CENTS + (rolls % 12) * PRICE_PER_ROLL_CENTS;
-}
-
-export const formatMoney = (cents) => `$${(cents / 100).toFixed(2)}`;
 
 const pad = (n) => String(n).padStart(2, '0');
 
 /**
  * Today's calendar date in Utah, as a local Date at midnight. The server runs in UTC, so
- * "today" must be worked out in America/Denver or evening orders would be judged a day late.
+ * "today" must be worked out in America/Denver or evening inquiries would be judged a day late.
  */
 export function utahToday(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', year: 'numeric', month: 'numeric', day: 'numeric' })
@@ -56,73 +50,87 @@ export function formatDate(iso) {
   return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 }
 
-const str = (v) => (typeof v === 'string' ? v.trim() : '');
+/** A moment in Utah time, for the consent record: 'Sunday, December 13, 2026 at 3:45 AM MST'. */
+export function formatUtahTime(when = new Date()) {
+  return new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Denver', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+    hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
+  }).format(when);
+}
 
-/** Trims every field and keeps only the ones the order uses. */
+const str = (v) => (typeof v === 'string' ? v.trim() : '');
+const yes = (v) => v === true || v === 'yes' || v === 'on';
+
+/** Trims every field and keeps only the ones the inquiry uses. Anything else sent is dropped. */
 export function normalizeOrder(f = {}) {
   return {
+    occasion: str(f.occasion),
+    date: str(f.date),
+    fulfillment: str(f.fulfillment),
+    address: str(f.address),
+    notes: str(f.notes),
     name: str(f.name),
     email: str(f.email),
     phone: str(f.phone),
-    quantity: str(String(f.quantity ?? '')),
-    fulfillment: str(f.fulfillment),
-    address: str(f.address),
-    date: str(f.date),
-    instagram: str(f.instagram).replace(/^@/, ''),
-    notes: str(f.notes),
-    agree: f.agree === true || f.agree === 'yes' || f.agree === 'on',
+    consentContact: yes(f.consentContact),
+    agreeTerms: yes(f.agreeTerms),
   };
 }
 
-/** Returns { field: message } for every problem. An empty object means the order is valid. */
+/** Returns { field: message } for every problem. An empty object means the inquiry is valid. */
 export function validateOrder(raw, today = utahToday()) {
   const f = normalizeOrder(raw);
   const errors = {};
-  if (!f.name) errors.name = 'Please tell us your name.';
-  else if (f.name.length > 100) errors.name = 'Please shorten your name to 100 characters or fewer.';
-  if (!f.email) errors.email = 'Please add your email so we can confirm your order.';
-  else if (f.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) errors.email = 'That email doesn’t look right. Check for a typo?';
-  if (f.phone && !/^[0-9()+.\-\s]{7,20}$/.test(f.phone)) errors.phone = 'Please enter a phone number using digits, or leave it blank.';
-  const qty = Number(f.quantity);
-  if (!QUANTITIES.includes(qty)) errors.quantity = 'Please choose a quantity from the list. Orders start at a half dozen.';
+  if (!OCCASIONS[f.occasion]) errors.occasion = 'Please choose what the rolls are for.';
+  if (!f.date) errors.date = 'Please pick the day you’d like your rolls.';
+  else if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date)) errors.date = 'Please enter the date as YYYY-MM-DD.';
+  else if (f.date < minOrderDate(today)) errors.date = `At least ${LEAD_DAYS} days’ notice is required. The earliest day is ${formatDate(minOrderDate(today))}. For a rush order, email ${ORDER_EMAIL}.`;
   if (!FULFILLMENT[f.fulfillment]) errors.fulfillment = 'Please choose pickup or delivery.';
   else if (f.fulfillment === 'delivery' && f.address.length < 8) errors.address = 'Please enter the delivery address, including the city.';
-  else if (f.address.length > 300) errors.address = 'Please shorten the address to 300 characters or fewer.';
-  if (!f.date) errors.date = 'Please pick the day you’d like your order.';
-  else if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date)) errors.date = 'Please enter the date as YYYY-MM-DD.';
-  else if (f.date < minOrderDate(today)) errors.date = `Orders need at least ${LEAD_DAYS} days’ notice. The earliest day is ${formatDate(minOrderDate(today))}. For a rush order, email ${ORDER_EMAIL}.`;
-  if (f.instagram.length > 60) errors.instagram = 'Please check your Instagram handle.';
-  if (f.notes.length > NOTES_MAX) errors.notes = `Please keep notes under ${NOTES_MAX} characters.`;
-  if (!f.agree) errors.agree = 'Please confirm you have read the order terms.';
+  if (f.address.length > 300) errors.address = 'Please shorten the address to 300 characters or fewer.';
+  if (f.notes.length > NOTES_MAX) errors.notes = `Please keep this under ${NOTES_MAX} characters.`;
+  if (!f.name) errors.name = 'Please tell us your name.';
+  else if (f.name.length > 100) errors.name = 'Please shorten your name to 100 characters or fewer.';
+  if (!f.email) errors.email = 'Please add your email so we can reply.';
+  else if (f.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) errors.email = 'That email doesn’t look right. Check for a typo?';
+  if (f.phone && !/^[0-9()+.\-\s]{7,20}$/.test(f.phone)) errors.phone = 'Please enter a phone number using digits, or leave it blank.';
+  if (!f.consentContact) errors.consentContact = 'Please agree that we may contact you about this inquiry, so we can reply.';
+  if (!f.agreeTerms) errors.agreeTerms = 'Please agree to the Terms of Use to send your inquiry.';
   return errors;
 }
 
-/** Builds the email Megan receives from a validated order. Plain text; the server escapes it for HTML. */
-export function buildOrderMail(raw) {
+/**
+ * Builds the email Megan receives from a validated inquiry. Plain text; the server escapes it for HTML.
+ * `receivedAt` is when the server accepted it, recorded with the customer's consent.
+ */
+export function buildOrderMail(raw, { receivedAt = new Date() } = {}) {
   const f = normalizeOrder(raw);
-  const qty = Number(f.quantity);
   const when = formatDate(f.date);
   const oneLine = (s) => s.replace(/[\r\n]+/g, ' ');
-  const subject = oneLine(`Order request: ${quantityLabel(qty)} for ${FULFILLMENT[f.fulfillment].toLowerCase()} on ${when} (${f.name})`);
+  const how = FULFILLMENT[f.fulfillment];
+  const subject = oneLine(`Order inquiry: ${OCCASIONS[f.occasion]}, ${how.toLowerCase()} on ${when} (${f.name})`);
   const lines = [
-    'New order request from hearthhoneybakery.com',
+    'New order inquiry from hearthhoneybakery.com',
     '',
-    `Item: ${PRODUCT}`,
-    `Quantity: ${quantityLabel(qty)}`,
-    `Price shown on the site: ${formatMoney(priceCents(qty))}${f.fulfillment === 'delivery' ? ' plus a delivery fee' : ''}`,
-    `Pickup or delivery: ${FULFILLMENT[f.fulfillment]}`,
-    f.fulfillment === 'delivery' ? `Delivery address: ${oneLine(f.address)}` : null,
+    `Occasion: ${OCCASIONS[f.occasion]}`,
     `Date wanted: ${when}`,
+    `Pickup or delivery: ${how}`,
+    f.fulfillment === 'delivery' ? `Delivery address: ${oneLine(f.address)}` : null,
+    '',
+    'Details from the customer:',
+    f.notes || '(none)',
     '',
     `Name: ${f.name}`,
     `Email: ${f.email}`,
     f.phone ? `Phone: ${f.phone}` : null,
-    f.instagram ? `Instagram: @${f.instagram}` : null,
     '',
-    'Notes:',
-    f.notes || '(none)',
+    `Next step: reply to agree on how many rolls (${PRICING_NOTE}${f.fulfillment === 'delivery' ? ', plus the delivery fee' : ''}), the total, and payment. The order is confirmed once you reply.`,
     '',
-    'The customer confirmed they read the order terms (notice, cancellation, homemade food disclosure).',
+    'Consent recorded on the website:',
+    `- Agreed that Hearth & Honey may contact them about this inquiry and order by email${f.phone ? ', phone call, or text message' : ''} at the details above.`,
+    `- Agreed to the Terms of Use (version of ${TERMS_VERSION}), including the homemade food disclosure, and acknowledged the Privacy Policy.`,
+    `- Submitted ${formatUtahTime(receivedAt)}.`,
+    '',
     'Reply to this email to answer the customer directly.',
   ].filter((line) => line !== null);
   return { subject, body: lines.join('\n') };

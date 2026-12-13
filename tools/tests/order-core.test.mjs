@@ -1,31 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  QUANTITIES, minOrderDate, formatDate, validateOrder, buildOrderMail, priceCents, formatMoney, quantityLabel, utahToday,
+  OCCASIONS, TERMS_VERSION, minOrderDate, formatDate, formatUtahTime, validateOrder, buildOrderMail, normalizeOrder, utahToday,
 } from '../../assets/js/order-core.js';
 
 const today = new Date(2026, 8, 6); // Sunday, September 6, 2026 (local time)
 const good = {
-  name: 'Sam Lee', email: 'sam@example.com', phone: '', quantity: '12', fulfillment: 'pickup', address: '',
-  date: '2026-09-12', instagram: '@samlee', notes: 'Birthday!', agree: true,
+  occasion: 'celebration', date: '2026-09-12', fulfillment: 'pickup', address: '', notes: 'About 20 people',
+  name: 'Sam Lee', email: 'sam@example.com', phone: '', consentContact: true, agreeTerms: true,
 };
 
-test('quantities are half-dozen steps from 6 to 72', () => {
-  assert.deepEqual(QUANTITIES, [6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72]);
-});
-
-test('pricing: $4.49 a roll, $31.99 a dozen', () => {
-  assert.equal(formatMoney(priceCents(6)), '$26.94');
-  assert.equal(formatMoney(priceCents(12)), '$31.99');
-  assert.equal(formatMoney(priceCents(18)), '$58.93');
-  assert.equal(formatMoney(priceCents(24)), '$63.98');
-  assert.equal(formatMoney(priceCents(72)), '$191.94');
-});
-
-test('quantity labels', () => {
-  assert.equal(quantityLabel(6), 'Half dozen (6 rolls)');
-  assert.equal(quantityLabel(12), '1 dozen (12 rolls)');
-  assert.equal(quantityLabel(30), '2½ dozen (30 rolls)');
+test('occasions: the why comes first, with a catch-all', () => {
+  assert.deepEqual(Object.keys(OCCASIONS), ['home', 'celebration', 'holiday', 'work', 'gift', 'other']);
 });
 
 test('minOrderDate adds the lead time in local time and rolls over months', () => {
@@ -43,20 +29,34 @@ test('formatDate renders a local date without timezone drift', () => {
   assert.equal(formatDate('2026-09-12'), 'Saturday, September 12, 2026');
 });
 
-test('validateOrder accepts complete pickup and delivery orders', () => {
+test('formatUtahTime shows Utah time for the consent record', () => {
+  assert.match(formatUtahTime(new Date(Date.UTC(2026, 11, 13, 10, 45))), /December 13, 2026.*3:45\sAM MST/);
+});
+
+test('validateOrder accepts complete pickup and delivery inquiries', () => {
   assert.deepEqual(validateOrder(good, today), {});
   assert.deepEqual(validateOrder({ ...good, fulfillment: 'delivery', address: '123 Main St, Lehi' }, today), {});
+  assert.deepEqual(validateOrder({ ...good, notes: '', phone: '801-555-0100' }, today), {});
 });
 
-test('validateOrder flags every missing required field', () => {
+test('validateOrder flags every missing required answer, and nothing optional', () => {
   const errors = validateOrder({}, today);
-  assert.deepEqual(Object.keys(errors).sort(), ['agree', 'date', 'email', 'fulfillment', 'name', 'quantity']);
+  assert.deepEqual(Object.keys(errors).sort(), ['agreeTerms', 'consentContact', 'date', 'email', 'fulfillment', 'name', 'occasion']);
 });
 
-test('single rolls, odd quantities, and over-limit quantities are rejected', () => {
-  for (const q of ['1', '5', '7', '13', '78', '12.5', 'abc']) {
-    assert.match(validateOrder({ ...good, quantity: q }, today).quantity, /half dozen/, q);
-  }
+test('there is no quantity question: the count is agreed by email', () => {
+  assert.equal('quantity' in normalizeOrder({ ...good, quantity: '1' }), false);
+  assert.deepEqual(validateOrder({ ...good, quantity: '1' }, today), {});
+});
+
+test('an unknown occasion is rejected', () => {
+  assert.match(validateOrder({ ...good, occasion: 'resale' }, today).occasion, /what the rolls are for/);
+});
+
+test('both consents are required and must be real checks, not any truthy value', () => {
+  assert.ok(validateOrder({ ...good, consentContact: false }, today).consentContact);
+  assert.ok(validateOrder({ ...good, agreeTerms: 'maybe' }, today).agreeTerms);
+  assert.deepEqual(validateOrder({ ...good, consentContact: 'yes', agreeTerms: 'on' }, today), {});
 });
 
 test('delivery needs an address', () => {
@@ -75,20 +75,23 @@ test('bad email and bad phone are rejected', () => {
   assert.match(errors.phone, /digits/);
 });
 
-test('buildOrderMail composes subject and body', () => {
-  const m = buildOrderMail({ ...good, fulfillment: 'delivery', address: '123 Main St\nLehi', phone: '801-555-0100' });
-  assert.equal(m.subject, 'Order request: 1 dozen (12 rolls) for delivery on Saturday, September 12, 2026 (Sam Lee)');
-  assert.match(m.body, /Quantity: 1 dozen \(12 rolls\)/);
-  assert.match(m.body, /Price shown on the site: \$31\.99 plus a delivery fee/);
+test('buildOrderMail composes subject, body, and the consent record', () => {
+  const at = new Date(Date.UTC(2026, 8, 6, 18, 5));
+  const m = buildOrderMail({ ...good, fulfillment: 'delivery', address: '123 Main St\nLehi', phone: '801-555-0100' }, { receivedAt: at });
+  assert.equal(m.subject, 'Order inquiry: Birthday or celebration, delivery on Saturday, September 12, 2026 (Sam Lee)');
+  assert.match(m.body, /Occasion: Birthday or celebration/);
   assert.match(m.body, /Delivery address: 123 Main St Lehi/);
+  assert.match(m.body, /Details from the customer:\nAbout 20 people/);
   assert.match(m.body, /Phone: 801-555-0100/);
-  assert.match(m.body, /Instagram: @samlee/);
-  assert.match(m.body, /Notes:\nBirthday!/);
+  assert.match(m.body, /how many rolls \(\$4\.49 per roll, \$31\.99 per dozen, half-dozen minimum, plus the delivery fee\)/);
+  assert.match(m.body, /by email, phone call, or text message/);
+  assert.ok(m.body.includes(`Terms of Use (version of ${TERMS_VERSION})`));
+  assert.match(m.body, /Submitted Sunday, September 6, 2026 at 12:05\sPM MDT/);
 });
 
 test('buildOrderMail keeps the subject on one line and omits blank optional fields', () => {
-  const m = buildOrderMail({ ...good, name: 'Sam\r\nBcc: x@y.z', instagram: '', notes: '' });
+  const m = buildOrderMail({ ...good, name: 'Sam\r\nBcc: x@y.z', notes: '' });
   assert.doesNotMatch(m.subject, /[\r\n]/);
-  assert.doesNotMatch(m.body, /Instagram:|Phone:|Delivery address:/);
-  assert.match(m.body, /Notes:\n\(none\)/);
+  assert.doesNotMatch(m.body, /Phone:|Delivery address:|phone call/);
+  assert.match(m.body, /Details from the customer:\n\(none\)/);
 });

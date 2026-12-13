@@ -18,7 +18,7 @@
 <meta property="og:site_name" content="Hearth &amp; Honey Bakery">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Order Cinnamon Rolls in Draper, Utah | Hearth &amp; Honey Bakery">
-<meta property="og:description" content="Send your cinnamon roll order straight to us. Half-dozen minimum, pickup or delivery in Salt Lake and Utah counties.">
+<meta property="og:description" content="Tell us your occasion and day, and your cinnamon roll order inquiry comes straight to us. Half-dozen minimum, pickup or delivery in Salt Lake and Utah counties.">
 <meta property="og:url" content="https://hearthhoneybakery.com/order/">
 <meta property="og:image" content="https://hearthhoneybakery.com/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="Hearth &amp; Honey wordmark beside an illustrated cinnamon roll">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Order Cinnamon Rolls in Draper, Utah | Hearth &amp; Honey Bakery">
-<meta name="twitter:description" content="Send your cinnamon roll order straight to us. Half-dozen minimum, pickup or delivery in Salt Lake and Utah counties.">
+<meta name="twitter:description" content="Tell us your occasion and day, and your cinnamon roll order inquiry comes straight to us. Half-dozen minimum, pickup or delivery in Salt Lake and Utah counties.">
 <meta name="twitter:image" content="https://hearthhoneybakery.com/assets/img/og-image.png">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -135,7 +135,7 @@
       "primaryImageOfPage": "https://hearthhoneybakery.com/assets/img/og-image.png",
       "inLanguage": "en-US",
       "datePublished": "2026-09-06",
-      "dateModified": "2026-12-12"
+      "dateModified": "2026-12-13"
     },
     {
       "@type": "BreadcrumbList",
@@ -161,6 +161,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "How does ordering work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send the order inquiry form on this page: the occasion, the day, pickup or delivery, and how to reach you. It comes straight to us. We reply by email to agree on how many rolls, your total, and payment. Your order is confirmed once we reply."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How much notice do you need?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -172,7 +180,7 @@
           "name": "How much do they cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "$4.49 per roll and $31.99 per dozen. A half dozen is $26.94. The minimum order is a half dozen, and online orders come in half-dozen steps (6, 12, 18, 24 rolls and so on). Delivery and rush fees are extra."
+            "text": "$4.49 per roll and $31.99 per dozen. A half dozen is $26.94. The minimum order is a half dozen. Tell us about your occasion and we will agree on how many rolls and your total by email before anything is final. Delivery and rush fees are extra."
           }
         },
         {
@@ -257,9 +265,9 @@
 
   <div class="wrap wrap--narrow page-hero">
     <h1>Order cinnamon rolls</h1>
-    <p class="lede">Fill out the form and your order comes straight to us. No email app needed. We reply by email to confirm your date, total, and payment. Your order is confirmed once we reply.</p>
+    <p class="lede">Tell us what you are celebrating and when. It takes about two minutes, and your inquiry comes straight to us. We reply by email to agree on how many rolls, your total, and payment. Your order is confirmed once we reply.</p>
     <ul class="quick-facts">
-      <li><strong>Half-dozen minimum.</strong> Order in half-dozen steps: 6, 12, 18, 24 rolls and so on.</li>
+      <li><strong>$4.49 a roll or $31.99 a dozen.</strong> Half-dozen minimum. We work out the exact count with you.</li>
       <li><strong>At least 2 days' notice is required.</strong> Need them sooner? <a href="mailto:orders@hearthhoneybakery.com?subject=Rush%20order%20question">Email us about a rush order</a> (additional fee).</li>
       <li><strong>Pickup or delivery.</strong> Delivery anywhere in Salt Lake and Utah counties, with a fee based on distance. <a href="mailto:orders@hearthhoneybakery.com?subject=Delivery%20fee%20question">Email us for a delivery quote</a>.</li>
     </ul>
@@ -267,148 +275,168 @@
 
   <section class="section section--tight" aria-labelledby="form-title">
     <div class="wrap wrap--narrow">
-      <form id="order-form" class="form order-form" action="/api/order" method="post" novalidate>
-        <fieldset>
-          <legend id="form-title">Your order</legend>
-          <p class="hint">All fields are required unless marked optional.</p>
-          <div class="form">
-            <div id="order-errors" class="error-summary" tabindex="-1" hidden></div>
+      <div class="inquiry">
+        <h2 id="form-title" class="inquiry__title">Start your order</h2>
+        <form id="order-form" class="order-form inquiry__form" action="/api/order" method="post" novalidate>
+          <div class="inquiry__progress" aria-hidden="true"><span id="inquiry-bar" class="inquiry__bar"></span></div>
 
-            <div class="form__row">
-              <div class="field">
-                <label for="name">Your name</label>
-                <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-required="true" aria-describedby="name-error">
-                <p id="name-error" class="error"></p>
+          <fieldset class="step" id="step-occasion" data-step="occasion">
+            <legend class="step__legend"><span class="step__count">Step 1 of 6</span> <span class="step__title" id="step-occasion-title" tabindex="-1">What are the rolls for?</span></legend>
+            <p id="occasion-hint" class="hint">Knowing the occasion helps us plan your batch.</p>
+            <div class="choice choice--grid">
+              <div class="choice__option">
+                <input id="occasion-home" name="occasion" type="radio" value="home" aria-describedby="occasion-hint occasion-error">
+                <label for="occasion-home">A treat for home</label>
               </div>
-              <div class="field">
-                <label for="email">Your email</label>
-                <p id="email-hint" class="hint">We send your confirmation here.</p>
-                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-required="true" aria-describedby="email-hint email-error">
-                <p id="email-error" class="error"></p>
+              <div class="choice__option">
+                <input id="occasion-celebration" name="occasion" type="radio" value="celebration" aria-describedby="occasion-hint occasion-error">
+                <label for="occasion-celebration">Birthday or celebration</label>
+              </div>
+              <div class="choice__option">
+                <input id="occasion-holiday" name="occasion" type="radio" value="holiday" aria-describedby="occasion-hint occasion-error">
+                <label for="occasion-holiday">Holiday or family gathering</label>
+              </div>
+              <div class="choice__option">
+                <input id="occasion-work" name="occasion" type="radio" value="work" aria-describedby="occasion-hint occasion-error">
+                <label for="occasion-work">Work, school, or team event</label>
+              </div>
+              <div class="choice__option">
+                <input id="occasion-gift" name="occasion" type="radio" value="gift" aria-describedby="occasion-hint occasion-error">
+                <label for="occasion-gift">A gift for someone</label>
+              </div>
+              <div class="choice__option">
+                <input id="occasion-other" name="occasion" type="radio" value="other" aria-describedby="occasion-hint occasion-error">
+                <label for="occasion-other">Something else</label>
               </div>
             </div>
+            <p id="occasion-error" class="error"></p>
+          </fieldset>
 
-            <div class="form__row">
-              <div class="field">
-                <label for="phone">Phone <span class="hint">(optional)</span></label>
-                <p id="phone-hint" class="hint">Handy on pickup or delivery day.</p>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="phone-hint phone-error">
-                <p id="phone-error" class="error"></p>
+          <fieldset class="step" id="step-date" data-step="date">
+            <legend class="step__legend"><span class="step__count">Step 2 of 6</span> <span class="step__title" id="step-date-title" tabindex="-1">What day would you like them?</span></legend>
+            <div class="field">
+              <label for="date">Date</label>
+              <p id="date-hint" class="hint">At least 2 days' notice is required. Need them sooner? <a href="mailto:orders@hearthhoneybakery.com?subject=Rush%20order%20question">Email us about a rush order</a> (additional fee).</p>
+              <input id="date" name="date" type="date" required aria-required="true" aria-describedby="date-hint date-error">
+              <p id="date-error" class="error"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" id="step-fulfillment" data-step="fulfillment">
+            <legend class="step__legend"><span class="step__count">Step 3 of 6</span> <span class="step__title" id="step-fulfillment-title" tabindex="-1">Pickup or delivery?</span></legend>
+            <div class="choice">
+              <div class="choice__option">
+                <input id="fulfillment-pickup" name="fulfillment" type="radio" value="pickup" aria-describedby="fulfillment-pickup-hint fulfillment-error">
+                <label for="fulfillment-pickup">Pickup</label>
+                <p id="fulfillment-pickup-hint" class="hint">At our set pickup location. We share the exact spot when we confirm your order.</p>
               </div>
-              <div class="field">
-                <label for="instagram">Instagram handle <span class="hint">(optional)</span></label>
-                <p id="instagram-hint" class="hint">If you would rather hear from us by DM.</p>
-                <input id="instagram" name="instagram" type="text" autocomplete="off" maxlength="60" aria-describedby="instagram-hint instagram-error">
-                <p id="instagram-error" class="error"></p>
+              <div class="choice__option">
+                <input id="fulfillment-delivery" name="fulfillment" type="radio" value="delivery" aria-describedby="fulfillment-delivery-hint fulfillment-error">
+                <label for="fulfillment-delivery">Delivery</label>
+                <p id="fulfillment-delivery-hint" class="hint">Anywhere in Salt Lake or Utah counties. A delivery fee based on distance is added; we confirm it by email.</p>
               </div>
             </div>
-
-            <div class="form__row">
-              <div class="field">
-                <label for="quantity">How many rolls?</label>
-                <p id="quantity-hint" class="hint">Half-dozen minimum. More than 6 dozen? See bulk orders below.</p>
-                <select id="quantity" name="quantity" required aria-required="true" aria-describedby="quantity-hint quantity-error">
-                  <option value="">Choose a quantity</option>
-                  <option value="6">Half dozen (6 rolls) · $26.94</option>
-                  <option value="12">1 dozen (12 rolls) · $31.99</option>
-                  <option value="18">1½ dozen (18 rolls) · $58.93</option>
-                  <option value="24">2 dozen (24 rolls) · $63.98</option>
-                  <option value="30">2½ dozen (30 rolls) · $90.92</option>
-                  <option value="36">3 dozen (36 rolls) · $95.97</option>
-                  <option value="42">3½ dozen (42 rolls) · $122.91</option>
-                  <option value="48">4 dozen (48 rolls) · $127.96</option>
-                  <option value="54">4½ dozen (54 rolls) · $154.90</option>
-                  <option value="60">5 dozen (60 rolls) · $159.95</option>
-                  <option value="66">5½ dozen (66 rolls) · $186.89</option>
-                  <option value="72">6 dozen (72 rolls) · $191.94</option>
-                </select>
-                <p id="quantity-error" class="error"></p>
-              </div>
-              <div class="field">
-                <label for="date">What day would you like them?</label>
-                <p id="date-hint" class="hint">At least 2 days' notice is required.</p>
-                <input id="date" name="date" type="date" required aria-required="true" aria-describedby="date-hint date-error">
-                <p id="date-error" class="error"></p>
-              </div>
-            </div>
-
-            <fieldset class="choice" aria-describedby="fulfillment-error">
-              <legend class="choice__legend">Pickup or delivery?</legend>
-              <div class="choice__options">
-                <div class="choice__option">
-                  <input id="fulfillment-pickup" name="fulfillment" type="radio" value="pickup" aria-describedby="fulfillment-pickup-hint">
-                  <label for="fulfillment-pickup">Pickup</label>
-                  <p id="fulfillment-pickup-hint" class="hint">At our set pickup location. We share the exact spot when we confirm your order.</p>
-                </div>
-                <div class="choice__option">
-                  <input id="fulfillment-delivery" name="fulfillment" type="radio" value="delivery" aria-describedby="fulfillment-delivery-hint">
-                  <label for="fulfillment-delivery">Delivery</label>
-                  <p id="fulfillment-delivery-hint" class="hint">Anywhere in Salt Lake or Utah counties. A delivery fee based on distance is added; we confirm it by email.</p>
-                </div>
-              </div>
-              <p id="fulfillment-error" class="error"></p>
-            </fieldset>
-
-            <div id="address-field" class="field" hidden>
+            <p id="fulfillment-error" class="error"></p>
+            <div id="address-field" class="field">
               <label for="address">Delivery address</label>
               <p id="address-hint" class="hint">Street address and city, in Salt Lake or Utah County.</p>
               <textarea id="address" name="address" rows="2" autocomplete="street-address" maxlength="300" aria-describedby="address-hint address-error"></textarea>
               <p id="address-error" class="error"></p>
             </div>
+          </fieldset>
 
-            <p class="order-total">Price for your rolls: <output id="order-total" for="quantity">choose a quantity</output></p>
-
+          <fieldset class="step" id="step-details" data-step="details">
+            <legend class="step__legend"><span class="step__count">Step 4 of 6</span> <span class="step__title" id="step-details-title" tabindex="-1">Anything we should know?</span></legend>
             <div class="field">
-              <label for="notes">Anything else? <span class="hint">(optional)</span></label>
-              <p id="notes-hint" class="hint">Occasion, preferred time, allergies, or delivery instructions.</p>
-              <textarea id="notes" name="notes" rows="4" maxlength="2000" aria-describedby="notes-hint notes-error"></textarea>
+              <label for="notes">Details <span class="hint">(optional)</span></label>
+              <p id="notes-hint" class="hint">For example, how many people you are serving, a preferred time, allergies, or delivery instructions. We work out how many rolls with you by email.</p>
+              <textarea id="notes" name="notes" rows="5" maxlength="2000" aria-describedby="notes-hint notes-error"></textarea>
               <p id="notes-error" class="error"></p>
             </div>
+            <p class="order-total">$4.49 per roll · $31.99 per dozen · half-dozen minimum. Delivery and rush fees are extra.</p>
+          </fieldset>
 
+          <fieldset class="step" id="step-contact" data-step="contact">
+            <legend class="step__legend"><span class="step__count">Step 5 of 6</span> <span class="step__title" id="step-contact-title" tabindex="-1">How can we reach you?</span></legend>
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-required="true" aria-describedby="name-error">
+              <p id="name-error" class="error"></p>
+            </div>
+            <div class="field">
+              <label for="email">Your email</label>
+              <p id="email-hint" class="hint">We reply to your inquiry here.</p>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-required="true" aria-describedby="email-hint email-error">
+              <p id="email-error" class="error"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone <span class="hint">(optional)</span></label>
+              <p id="phone-hint" class="hint">Handy on pickup or delivery day.</p>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="phone-hint phone-error">
+              <p id="phone-error" class="error"></p>
+            </div>
             <div class="hp" aria-hidden="true">
               <label for="website">Leave this field empty</label>
               <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
+          </fieldset>
 
+          <fieldset class="step" id="step-review" data-step="review">
+            <legend class="step__legend"><span class="step__count">Step 6 of 6</span> <span class="step__title" id="step-review-title" tabindex="-1">Review and send</span></legend>
+            <dl id="review-list" class="review"></dl>
+            <div class="before-send">
+              <p class="before-send__title">Before you send</p>
+              <ul>
+                <li>At least 2 days' notice is required. Cancelling within 24 hours of pickup or delivery costs 50% of the order total.</li>
+                <li>Made in a home kitchen under Utah's Home Consumption and Homemade Food Act (Utah Code Title 4, Chapter 5a). Not for resale. Processed and prepared without state or local inspection. This food is not certified, licensed, regulated, or inspected by the Utah Department of Agriculture and Food, a local health department, or any state, county, or city agency.</li>
+              </ul>
+            </div>
             <div class="field field--check">
               <div class="check">
-                <input id="agree" name="agree" type="checkbox" value="yes" required aria-required="true" aria-describedby="agree-error">
-                <label for="agree">I have read the <a href="/policies/#terms">ordering terms</a>. I understand that at least 2 days' notice is required, that cancelling within 24 hours of pickup or delivery costs 50% of the order total, and that these rolls are homemade food that is not for resale and not inspected by the state or a local health department.</label>
+                <input id="consentContact" name="consentContact" type="checkbox" value="yes" required aria-required="true" aria-describedby="consentContact-error">
+                <label for="consentContact">Hearth &amp; Honey may contact me about this inquiry and my order using the details I gave: by email, and by phone call or text message if I gave a phone number. We do not use them for marketing.</label>
               </div>
-              <p id="agree-error" class="error"></p>
+              <p id="consentContact-error" class="error"></p>
             </div>
-
+            <div class="field field--check">
+              <div class="check">
+                <input id="agreeTerms" name="agreeTerms" type="checkbox" value="yes" required aria-required="true" aria-describedby="agreeTerms-error">
+                <label for="agreeTerms">I agree to the <a href="/policies/#terms" target="_blank" rel="noopener">Terms of Use<span class="visually-hidden"> (opens in a new tab)</span></a>, including the homemade food disclosure, and I have read the <a href="/policies/#privacy" target="_blank" rel="noopener">Privacy Policy<span class="visually-hidden"> (opens in a new tab)</span></a>.</label>
+              </div>
+              <p id="agreeTerms-error" class="error"></p>
+            </div>
             <div class="field">
               <p id="turnstile-label" class="field__label">Security check</p>
               <p id="turnstile-hint" class="hint">Cloudflare checks that you are a person. It usually finishes on its own; if a checkbox appears, select it.</p>
               <div id="turnstile" class="turnstile" data-sitekey="0x4AAAAAAGtJqGGLjw-CgqV3"></div>
               <p id="turnstile-error" class="error" aria-live="polite"></p>
             </div>
+          </fieldset>
 
-            <div class="cta-row">
-              <button id="order-submit" class="button button--primary" type="submit">Send my order</button>
-            </div>
-            <p id="order-status" class="status" role="status"></p>
-
-            <div id="order-copy" class="copy-panel" hidden>
-              <p><strong>Your order did not go through.</strong> Nothing was lost: copy the details below and email them to <a id="order-copy-mailto" href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a>.</p>
-              <label for="order-copy-text" class="visually-hidden">Your order details</label>
-              <textarea id="order-copy-text" readonly></textarea>
-              <div><button id="order-copy-button" class="button button--secondary" type="button">Copy order details</button></div>
-            </div>
+          <div class="inquiry__nav">
+            <button id="step-back" class="button button--secondary" type="button">Back</button>
+            <button id="order-submit" class="button button--primary" type="submit">Continue</button>
           </div>
-        </fieldset>
-      </form>
+          <p id="order-status" class="status" role="status"></p>
 
-      <div id="order-done" class="done-panel" tabindex="-1" hidden>
-        <h2 id="order-done-title">Thank you! Your order request is in.</h2>
-        <p id="order-done-text">We will email you to confirm your date, total, and payment. Your order is confirmed once we reply.</p>
-        <p>Questions in the meantime? Email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a>.</p>
-      </div>
+          <div id="order-copy" class="copy-panel" hidden>
+            <p><strong>Your inquiry did not go through.</strong> Nothing was lost: copy the details below and email them to <a id="order-copy-mailto" href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a>.</p>
+            <label for="order-copy-text" class="visually-hidden">Your inquiry details</label>
+            <textarea id="order-copy-text" readonly></textarea>
+            <div><button id="order-copy-button" class="button button--secondary" type="button">Copy inquiry details</button></div>
+          </div>
+        </form>
 
-      <div class="order-fallback notes">
-        <p><strong>The order form needs JavaScript.</strong> Email your order instead: how many rolls (half-dozen minimum), the day, pickup or delivery (with your address), and your name, to <a href="mailto:orders@hearthhoneybakery.com?subject=Order%20request">orders@hearthhoneybakery.com</a>.</p>
-        <p>Or <a href="https://ig.me/m/hearth.honey.bakery">message us on Instagram</a>.</p>
+        <div id="order-done" class="done-panel" tabindex="-1" hidden>
+          <h2 id="order-done-title">Thank you! Your inquiry is in.</h2>
+          <p id="order-done-text">We will email you to agree on how many rolls, your total, and payment. Your order is confirmed once we reply.</p>
+          <p>Questions in the meantime? Email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a>.</p>
+        </div>
+
+        <div class="order-fallback notes">
+          <p><strong>The order form needs JavaScript.</strong> Email us instead with the occasion, the day, pickup or delivery (with your address), and your name, to <a href="mailto:orders@hearthhoneybakery.com?subject=Order%20inquiry">orders@hearthhoneybakery.com</a>.</p>
+          <p>Or <a href="https://ig.me/m/hearth.honey.bakery">message us on Instagram</a>.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -417,7 +445,7 @@
     <div class="wrap wrap--narrow">
       <p class="eyebrow">Special occasions</p>
       <h2 id="bulk-title">Bulk orders</h2>
-      <p>Baking for a birthday, shower, wedding brunch, reunion, or holiday get-together? For more than 6 dozen rolls, or anything special, email <a href="mailto:orders@hearthhoneybakery.com?subject=Bulk%20order%20for%20a%20special%20occasion">orders@hearthhoneybakery.com</a> with the date, how many rolls, the occasion, and pickup or delivery. Please reach out early; large orders may need more than 2 days' notice.</p>
+      <p>Baking for a birthday, shower, wedding brunch, reunion, or holiday get-together? Choose the occasion in the form above and tell us roughly how many people you are serving, or email <a href="mailto:orders@hearthhoneybakery.com?subject=Bulk%20order%20for%20a%20special%20occasion">orders@hearthhoneybakery.com</a> with the date, the occasion, and pickup or delivery. Please reach out early; large orders may need more than 2 days' notice.</p>
       <a class="button button--secondary" href="mailto:orders@hearthhoneybakery.com?subject=Bulk%20order%20for%20a%20special%20occasion">Ask about a bulk order</a>
     </div>
   </section>
@@ -427,7 +455,7 @@
       <div>
         <p class="eyebrow">Prefer Instagram?</p>
         <h2 id="dm-title">Send us a DM instead.</h2>
-        <p>Tell us how many rolls, what day, and pickup or delivery. We read every message.</p>
+        <p>Tell us the occasion, the day, and pickup or delivery. We read every message.</p>
       </div>
       <a class="button button--light" href="https://ig.me/m/hearth.honey.bakery">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
@@ -444,12 +472,16 @@
       </div>
       <div class="faq">
         <div>
+          <h3>How does ordering work?</h3>
+          <p>Send the order inquiry form on this page: the occasion, the day, pickup or delivery, and how to reach you. It comes straight to us. We reply by email to agree on how many rolls, your total, and payment. Your order is confirmed once we reply.</p>
+        </div>
+        <div>
           <h3>How much notice do you need?</h3>
           <p>At least 2 days' notice is required for every order; this is a requirement, not a request. If you need rolls sooner, rush orders are available for an additional fee. Email <a href="mailto:orders@hearthhoneybakery.com">orders@hearthhoneybakery.com</a> to ask about a rush order.</p>
         </div>
         <div>
           <h3>How much do they cost?</h3>
-          <p>$4.49 per roll and $31.99 per dozen. A half dozen is $26.94. The minimum order is a half dozen, and online orders come in half-dozen steps (6, 12, 18, 24 rolls and so on). Delivery and rush fees are extra.</p>
+          <p>$4.49 per roll and $31.99 per dozen. A half dozen is $26.94. The minimum order is a half dozen. Tell us about your occasion and we will agree on how many rolls and your total by email before anything is final. Delivery and rush fees are extra.</p>
         </div>
         <div>
           <h3>Where is pickup?</h3>
@@ -517,12 +549,12 @@
         <li><a href="/menu/">Cinnamon Rolls</a></li>
         <li><a href="/about/">Meet Megan</a></li>
         <li><a href="/order/">Order</a></li>
-        <li><a href="/policies/">Ordering terms and privacy</a></li>
+        <li><a href="/policies/">Terms of Use and privacy</a></li>
       </ul>
     </div>
     <div class="site-footer__small">
       <p>Made in a home kitchen under Utah's Home Consumption and Homemade Food Act (Utah Code Title 4, Chapter 5a). Not for resale. Processed and prepared without state or local inspection. This food is not certified, licensed, regulated, or inspected by the Utah Department of Agriculture and Food, a local health department, or any state, county, or city agency.</p>
-      <p>© 2026 Hearth &amp; Honey Bakery. Made with butter, cinnamon, and a lot of care. <a href="/policies/">Privacy, accessibility, and ordering terms</a>.</p>
+      <p>© 2026 Hearth &amp; Honey Bakery. Made with butter, cinnamon, and a lot of care. <a href="/policies/">Terms of Use, privacy, and accessibility</a>.</p>
     </div>
   </div>
 </footer>

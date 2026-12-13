@@ -1,5 +1,6 @@
-// POST /api/order — receives the order form, checks Cloudflare Turnstile, re-validates the order
-// with the same rules the browser uses, and emails it through Microsoft Graph (Microsoft 365).
+// POST /api/order — receives the order inquiry form, checks Cloudflare Turnstile, re-validates the
+// inquiry with the same rules the browser uses, and emails it through Microsoft Graph (Microsoft 365)
+// from noreply@ to Megan, CC orders@, with Reply-To set to the customer.
 //
 // Settings (Cloudflare dashboard → Workers & Pages → hearth-and-honey → Settings → Variables and Secrets):
 //   TURNSTILE_SECRET_KEY  secret  Turnstile widget secret key
@@ -91,11 +92,11 @@ export async function onRequestPost({ request, env }) {
   const missing = ['TURNSTILE_SECRET_KEY', 'MS_TENANT_ID', 'MS_CLIENT_ID', 'MS_CLIENT_SECRET', 'MAIL_FROM', 'MAIL_TO'].filter((k) => !env[k]);
   if (missing.length) {
     console.error('order: not configured, missing', missing.join(','));
-    return json(503, { ok: false, message: 'Online ordering is not available right now.' });
+    return json(503, { ok: false, message: 'Online inquiries are not available right now.' });
   }
 
   const length = Number(request.headers.get('Content-Length') || 0);
-  if (length > MAX_BODY_BYTES) return json(413, { ok: false, message: 'That order is too large to send.' });
+  if (length > MAX_BODY_BYTES) return json(413, { ok: false, message: 'That inquiry is too large to send.' });
   if (!(request.headers.get('Content-Type') || '').includes('application/json')) {
     return json(415, { ok: false, message: 'Unsupported request.' });
   }
@@ -103,10 +104,10 @@ export async function onRequestPost({ request, env }) {
   let data;
   try {
     const text = await request.text();
-    if (text.length > MAX_BODY_BYTES) return json(413, { ok: false, message: 'That order is too large to send.' });
+    if (text.length > MAX_BODY_BYTES) return json(413, { ok: false, message: 'That inquiry is too large to send.' });
     data = JSON.parse(text);
   } catch {
-    return json(400, { ok: false, message: 'We could not read that order.' });
+    return json(400, { ok: false, message: 'We could not read that inquiry.' });
   }
 
   // Honeypot: a field people never see. Bots that fill it get a quiet "ok" and nothing is sent.
@@ -126,12 +127,12 @@ export async function onRequestPost({ request, env }) {
   if (Object.keys(errors).length) return json(422, { ok: false, errors });
 
   const order = normalizeOrder(data);
-  const mail = buildOrderMail(order);
+  const mail = buildOrderMail(order, { receivedAt: new Date() });
   try {
     await sendMail(env, { ...mail, replyTo: order.email, replyName: order.name });
   } catch (err) {
     console.error('order: send failed', err.message);
-    return json(502, { ok: false, message: 'Your order could not be sent.' });
+    return json(502, { ok: false, message: 'Your inquiry could not be sent.' });
   }
   return json(200, { ok: true });
 }
